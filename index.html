@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltTech Store — Pusat Komponen & Bahan Elektronik</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animasi Sinar Matahari & Komponen Melayang */
+        @keyframes sunRaySpin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        @keyframes sunPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+            50% { transform: translate(-50%, -50%) scale(1.07); opacity: 1; }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(9px) rotate(-2deg); }
+        }
+        .sun-rays-bg {
+            background: repeating-conic-gradient(
+                from 0deg,
+                rgba(251, 191, 36, 0.16) 0deg 8deg,
+                transparent 8deg 20deg
+            );
+            animation: sunRaySpin 48s linear infinite;
+        }
+        .sun-core-glow {
+            background: radial-gradient(circle, #fffbeb 0%, #fde68a 22%, #f59e0b 52%, rgba(234, 88, 12, 0.35) 75%, transparent 100%);
+            animation: sunPulse 6s ease-in-out infinite;
+        }
+        .animate-float-1 { animation: floatSlow 5.5s ease-in-out infinite; }
+        .animate-float-2 { animation: floatReverse 6.5s ease-in-out infinite; }
+        .animate-float-3 { animation: floatSlow 7s ease-in-out infinite 1s; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-slate-950 relative overflow-x-hidden">
+
+    <!-- Pendaran Cahaya Matahari Hangat Halus di Tengah Layar -->
+    <div class="fixed inset-0 pointer-events-none z-0 flex items-center justify-center overflow-hidden">
+        <div class="w-[620px] h-[620px] rounded-full bg-amber-500/[0.06] blur-[130px]"></div>
+    </div>
+
+    <!-- ==================== TOP ANNOUNCEMENT BAR ==================== -->
+    <div class="relative z-30 bg-slate-950/95 text-slate-300 text-xs py-2 px-4 border-b border-amber-500/20">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1 text-center">
+            <p class="flex items-center gap-1.5">
+                <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span>Gratis Ongkir se-Indonesia untuk pembelian komponen minimal <strong class="text-amber-300">Rp 250.000</strong></span>
+            </p>
+            <div class="hidden md:flex items-center gap-4 text-slate-400">
+                <span>Pengiriman Cepat (Same Day / Instan)</span>
+                <span>•</span>
+                <span>Garansi Komponen 100% Original</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-xl border-b border-slate-800/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20 gap-4">
+                
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/25 group-hover:scale-105 transition-transform">
+                        <i data-lucide="cpu" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-xl tracking-tight text-white block leading-none">Volt<span class="text-amber-400">Tech</span></span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-200/70">Solar & Electronics</span>
+                    </div>
+                </a>
+
+                <!-- Search Bar (Desktop & Tablet) -->
+                <div class="hidden sm:flex flex-1 max-w-xl mx-4">
+                    <div class="relative w-full">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400"></i>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="searchInputDesktop"
+                            oninput="handleSearch(this.value)"
+                            placeholder="Cari ESP32, Arduino, Sensor Ultrasonik, Resistor, Solder..." 
+                            class="w-full pl-10 pr-4 py-2.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:bg-slate-900 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 transition-all"
+                        >
+                    </div>
+                </div>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="#katalog" class="hidden lg:inline-flex text-sm font-medium text-slate-300 hover:text-amber-400 px-3 py-2 rounded-lg transition-colors">
+                        Katalog Produk
+                    </a>
+                    <a href="#keunggulan" class="hidden lg:inline-flex text-sm font-medium text-slate-300 hover:text-amber-400 px-3 py-2 rounded-lg transition-colors">
+                        Layanan Lab
+                    </a>
+
+                    <!-- Cart Button -->
+                    <button 
+                        onclick="toggleCart(true)" 
+                        class="relative inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 px-4 py-2.5 rounded-xl text-sm font-bold transition-all shadow-lg shadow-amber-500/20 active:scale-95"
+                        aria-label="Buka Keranjang Belanja"
+                    >
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                        <span class="hidden md:inline">Keranjang</span>
+                        <span id="cartBadge" class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-mono font-extrabold bg-slate-950 text-amber-400 rounded-full">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar (Mobile) -->
+            <div class="sm:hidden pb-3">
+                <div class="relative w-full">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="searchInputMobile"
+                        oninput="handleSearch(this.value)"
+                        placeholder="Cari komponen elektronik..." 
+                        class="w-full pl-10 pr-4 py-2 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400"
+                    >
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO BANNER WITH CENTER RADIANT SUN ORB ==================== -->
+    <section class="relative bg-gradient-to-b from-slate-950 via-[#13111c] to-slate-950 text-white overflow-hidden border-b border-amber-500/20">
+        <!-- Subtle Tech Grid Pattern Background -->
+        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#f59e0b 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+        <!-- BULATAN SINAR MATAHARI DI TENGAH-TENGAH HERO -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none z-0">
+            <!-- Pancaran Sinar Matahari Berputar -->
+            <div class="w-[780px] h-[780px] sm:w-[980px] sm:h-[980px] rounded-full sun-rays-bg opacity-80 blur-md"></div>
+            <!-- Corona Cahaya Hangat Luas -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] sm:w-[560px] sm:h-[560px] rounded-full bg-amber-500/25 blur-3xl"></div>
+            <!-- Cincin Orbit Komponen -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[310px] h-[310px] sm:w-[400px] sm:h-[400px] rounded-full border border-amber-300/25 border-dashed"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[230px] h-[230px] sm:w-[290px] sm:h-[290px] rounded-full border border-amber-400/35"></div>
+            <!-- Inti Bulatan Matahari Bersinar -->
+            <div class="absolute top-1/2 left-1/2 w-44 h-44 sm:w-60 sm:h-60 rounded-full sun-core-glow shadow-[0_0_95px_35px_rgba(245,158,11,0.55)]"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Left Copy -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-amber-400/40 text-amber-300 text-xs font-mono backdrop-blur-md shadow-sm">
+                        <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-400"></i>
+                        <span>READY STOCK • RETAIL & GROSIR PROYEK</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight drop-shadow-sm">
+                        Energi & Komponen Presisi untuk <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400">Inovasi Elektronika</span>
+                    </h1>
+
+                    <p class="text-slate-200/90 text-base sm:text-lg max-w-xl leading-relaxed">
+                        Pusat penyedia mikrokontroler IoT, sensor presisi, IC semikonduktor, komponen pasif SMD/DIP, hingga peralatan solder dengan ilustrasi teknis & datasheet lengkap.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#katalog" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold px-6 py-3.5 rounded-xl transition-all shadow-lg shadow-amber-500/30">
+                            <span>Jelajahi Katalog</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                        <button onclick="filterCategory('Mikrokontroler')" class="inline-flex items-center gap-2 bg-slate-900/85 hover:bg-slate-800 border border-amber-400/30 text-amber-200 font-medium px-6 py-3.5 rounded-xl backdrop-blur-md transition-all">
+                            <i data-lucide="microchip" class="w-4 h-4 text-amber-400"></i>
+                            <span>Modul IoT & MCU</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-amber-500/20 max-w-lg">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold font-mono text-white">4.500+</div>
+                            <div class="text-xs text-slate-300">SKU Komponen</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold font-mono text-amber-400">100%</div>
+                            <div class="text-xs text-slate-300">Datasheet Valid</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold font-mono text-orange-400">24 Jam</div>
+                            <div class="text-xs text-slate-300">Proses Kirim</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Floating Hardware Showcase Around Sun Core -->
+                <div class="lg:col-span-6 relative">
+                    <!-- Floating Hardware Chips around Featured Card -->
+                    <div class="hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-amber-400/40 shadow-xl backdrop-blur-md absolute -top-5 -left-4 z-20 animate-float-1">
+                        <div class="w-8 h-8 rounded-lg bg-amber-500/20 flex items-center justify-center text-amber-300 font-mono text-xs font-bold">MCU</div>
+                        <div>
+                            <div class="text-xs font-bold text-white">ATmega328P / ESP32</div>
+                            <div class="text-[10px] font-mono text-amber-300">Dual-Core 240MHz</div>
+                        </div>
+                    </div>
+
+                    <div class="hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-emerald-400/40 shadow-xl backdrop-blur-md absolute -bottom-5 -left-2 z-20 animate-float-2">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-300 font-mono text-xs font-bold">R/C</div>
+                        <div>
+                            <div class="text-xs font-bold text-white">Resistor 1% & Elco</div>
+                            <div class="text-[10px] font-mono text-emerald-300">SMD 0805 & DIP</div>
+                        </div>
+                    </div>
+
+                    <div class="hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-sky-400/40 shadow-xl backdrop-blur-md absolute top-1/2 -right-4 -translate-y-1/2 z-20 animate-float-3">
+                        <div class="w-8 h-8 rounded-lg bg-sky-500/20 flex items-center justify-center text-sky-300 font-mono text-xs font-bold">SNS</div>
+                        <div>
+                            <div class="text-xs font-bold text-white">HC-SR04 / MPU6050</div>
+                            <div class="text-[10px] font-mono text-sky-300">I2C / Ultrasonic</div>
+                        </div>
+                    </div>
+
+                    <!-- Main Featured Hardware Card -->
+                    <div class="bg-slate-900/85 border border-amber-400/35 rounded-2xl p-6 shadow-2xl backdrop-blur-md relative z-10">
+                        <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            </div>
+                            <span class="text-xs font-mono text-amber-300">HARDWARE_SHOWCASE // ESP32-WROOM</span>
+                        </div>
+                        <div class="relative rounded-xl overflow-hidden bg-slate-950/90 border border-amber-500/25 mb-4 aspect-[16/10] flex items-center justify-center p-4" id="heroSvgContainer">
+                            <!-- Injected Detailed ESP32 SVG -->
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h3 class="font-bold text-white text-lg">ESP32 DevKit V1 WiFi + Bluetooth</h3>
+                                <p class="text-xs text-slate-300 font-mono mt-0.5">Xtensa® 32-bit LX6 • 240MHz • 30 Pin GPIO</p>
+                            </div>
+                            <div class="text-right flex sm:block items-center gap-3">
+                                <div class="text-lg font-bold font-mono text-amber-400">Rp 68.000</div>
+                                <button onclick="addToCart(1)" class="mt-0 sm:mt-1 text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 px-3.5 py-2 rounded-lg transition-colors shadow-md">
+                                    + Beli Cepat
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN CATALOG SECTION ==================== -->
+    <main id="katalog" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Section Header & Sort Controls -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-amber-400">Inventaris Komponen Real-Time</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">Katalog Bahan & Komponen</h2>
+                <p class="text-sm text-slate-400 mt-1">Klik gambar atau judul komponen untuk melihat diagram spesifikasi teknis lengkap.</p>
+            </div>
+
+            <!-- Sort Dropdown -->
+            <div class="flex items-center gap-2 self-start md:self-auto">
+                <label for="sortSelect" class="text-xs font-medium text-slate-400 whitespace-nowrap">Urutkan:</label>
+                <select 
+                    id="sortSelect" 
+                    onchange="handleSort(this.value)"
+                    class="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-xl px-3.5 py-2 focus:outline-none focus:border-amber-400 shadow-sm"
+                >
+                    <option value="featured">Paling Sesuai</option>
+                    <option value="price-asc">Harga: Terendah ke Tertinggi</option>
+                    <option value="price-desc">Harga: Tertinggi ke Terendah</option>
+                    <option value="name-asc">Nama: A - Z</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="categoryContainer" class="flex items-center gap-2 overflow-x-auto pb-4 mb-6 no-scrollbar">
+            <!-- Buttons injected dynamically via JS -->
+        </div>
+
+        <!-- Active Filter Info Bar -->
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-6 pb-3 border-b border-slate-800">
+            <span id="productCountText">Menampilkan 12 produk</span>
+            <button id="resetFilterBtn" onclick="resetFilters()" class="hidden text-amber-400 hover:text-amber-300 font-medium items-center gap-1">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Reset Filter</span>
+            </button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Product Cards injected dynamically via JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden text-center py-16 px-4 bg-slate-900/80 rounded-2xl border border-slate-800">
+            <div class="w-16 h-16 rounded-2xl bg-slate-800 text-amber-400 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">Komponen tidak ditemukan</h3>
+            <p class="text-sm text-slate-400 max-w-md mx-auto mt-1">
+                Coba gunakan kata kunci lain seperti "ESP32", "Resistor", "Sensor", "Relay", atau pilih kategori lain.
+            </p>
+            <button onclick="resetFilters()" class="mt-5 inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold px-5 py-2.5 rounded-xl transition-colors">
+                Tampilkan Semua Produk
+            </button>
+        </div>
+    </main>
+
+    <!-- ==================== VALUE PROPOSITION / KEUNGGULAN ==================== -->
+    <section id="keunggulan" class="relative z-10 bg-slate-900/60 border-t border-slate-800 py-14 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-base">Komponen Teruji & Anti-Statis</h3>
+                        <p class="text-sm text-slate-400 mt-1 leading-relaxed">Setiap IC, mosfet, dan mikrokontroler dikemas menggunakan kantong ESD anti-statis untuk menjaga keandalan komponen.</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="file-code-2" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-base">Dukungan Datasheet & Pinout</h3>
+                        <p class="text-sm text-slate-400 mt-1 leading-relaxed">Dilengkapi kode SKU standar industri dan informasi tegangan kerja yang akurat untuk mempermudah perancangan PCB Anda.</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="package-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-base">Pengadaan BOM & Instansi</h3>
+                        <p class="text-sm text-slate-400 mt-1 leading-relaxed">Melayani pemesanan daftar Bill of Materials (BOM) untuk kebutuhan praktikum kampus, SMK, maupun manufaktur.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="relative z-10 bg-slate-950 text-slate-400 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-slate-800">
+                <div class="md:col-span-2 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 text-slate-950 flex items-center justify-center">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-extrabold text-xl text-white">Volt<span class="text-amber-400">Tech</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+                        Mitra terpercaya engineer, maker, pelajar, dan industri di Indonesia dalam penyediaan komponen elektronika aktif, pasif, dan instrumen laboratorium.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-3">Kategori Populer</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="filterCategory('Mikrokontroler')" class="hover:text-amber-400 transition-colors">Mikrokontroler & IoT</button></li>
+                        <li><button onclick="filterCategory('Sensor & Modul')" class="hover:text-amber-400 transition-colors">Sensor & Modul</button></li>
+                        <li><button onclick="filterCategory('Komponen Pasif')" class="hover:text-amber-400 transition-colors">Komponen Pasif & IC</button></li>
+                        <li><button onclick="filterCategory('Alat & Prototyping')" class="hover:text-amber-400 transition-colors">Alat & Prototyping</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-3">Informasi Toko</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i> Kawasan Industri & Tech Hub</li>
+                        <li class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-amber-400"></i> Senin - Sabtu: 08.00 - 17.00 WIB</li>
+                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-amber-400"></i> sales@volttech-id.example</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+                <p>&copy; 2026 VoltTech Electronics Indonesia. Hak Cipta Dilindungi.</p>
+                <p class="font-mono">BUILD_VER: 3.0.0 // SOLAR_EDITION</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== PRODUCT SPECIFICATION DETAIL MODAL ==================== -->
+    <div id="productDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl text-slate-100">
+            <div class="px-6 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span id="detailModalSku" class="text-xs font-mono px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">SKU</span>
+                    <span id="detailModalCategory" class="text-xs text-slate-400">Kategori</span>
+                </div>
+                <button onclick="closeProductDetail()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <!-- Large Technical Illustration -->
+                <div id="detailModalVisual" class="md:col-span-5 aspect-square rounded-xl bg-slate-950 border border-slate-800 p-4 flex items-center justify-center">
+                    <!-- SVG Injected -->
+                </div>
+                
+                <!-- Technical Details -->
+                <div class="md:col-span-7 space-y-4">
+                    <div>
+                        <h3 id="detailModalTitle" class="text-xl font-bold text-white leading-snug">Nama Produk</h3>
+                        <p id="detailModalDesc" class="text-sm text-slate-300 mt-2 leading-relaxed">Deskripsi lengkap produk.</p>
+                    </div>
+
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-2">
+                        <div class="text-[11px] font-mono uppercase tracking-wider text-amber-400">Parameter & Spesifikasi Teknis</div>
+                        <ul id="detailModalSpecsList" class="text-xs font-mono text-slate-300 space-y-1.5">
+                            <!-- Spec items -->
+                        </ul>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-between gap-4 border-t border-slate-800">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Harga Satuan (<span id="detailModalStock">Stok: 0</span>)</span>
+                            <span id="detailModalPrice" class="text-2xl font-mono font-bold text-amber-400">Rp 0</span>
+                        </div>
+                        <button id="detailModalAddBtn" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold px-5 py-3 rounded-xl transition-all shadow-lg shadow-amber-500/20">
+                            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                            <span>Tambah ke Keranjang</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SHOPPING CART DRAWER (SLIDE-OVER) ==================== -->
+    <div id="cartDrawerBackdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-slate-900 text-slate-100 border-l border-slate-800 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <!-- Drawer Header -->
+        <div class="px-6 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-400"></i>
+                <h2 class="font-bold text-lg text-white">Keranjang Belanja</h2>
+            </div>
+            <button onclick="toggleCart(false)" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors" aria-label="Tutup Keranjang">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Items injected via JS -->
+        </div>
+
+        <!-- Drawer Footer & Total -->
+        <div id="cartFooter" class="p-6 bg-slate-950 border-t border-slate-800 space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-slate-400">
+                    <span>Total Item</span>
+                    <span id="cartTotalItems" class="font-mono font-medium text-slate-200">0 pcs</span>
+                </div>
+                <div class="flex justify-between text-slate-400">
+                    <span>Estimasi Ongkir</span>
+                    <span id="cartShippingText" class="font-mono font-medium text-emerald-400">Gratis</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-white pt-2 border-t border-slate-800">
+                    <span>Total Pembayaran</span>
+                    <span id="cartTotalPrice" class="font-mono text-lg text-amber-400">Rp 0</span>
+                </div>
+            </div>
+
+            <button 
+                id="checkoutBtn"
+                onclick="openCheckoutModal()" 
+                class="w-full py-3.5 px-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 disabled:from-slate-700 disabled:to-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed text-slate-950 font-bold rounded-xl shadow-lg shadow-amber-500/20 transition-all flex items-center justify-center gap-2"
+            >
+                <span>Lanjut ke Checkout</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== CHECKOUT SIMULATION MODAL ==================== -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs">
+        <div class="bg-slate-900 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-700 text-slate-100">
+            
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="credit-card" class="w-5 h-5 text-amber-400"></i>
+                    <h3 class="font-bold text-base text-white">Konfirmasi Pesanan Komponen</h3>
+                </div>
+                <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Checkout Form View -->
+            <form id="checkoutForm" onsubmit="submitOrder(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Nama Penerima / Instansi</label>
+                    <input type="text" required placeholder="Contoh: Budi Santoso / Lab Elektro" class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-amber-400">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Nomor WhatsApp</label>
+                        <input type="tel" required placeholder="0812-3456-7890" class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-amber-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Metode Pembayaran</label>
+                        <select class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-amber-400">
+                            <option>QRIS (Instan)</option>
+                            <option>Transfer Virtual Account (BCA / Mandiri)</option>
+                            <option>Invoice Instansi / Kampus</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Alamat Pengiriman Lengkap</label>
+                    <textarea rows="2" required placeholder="Jalan, Nomor Gedung, Kecamatan, Kota, Kode Pos..." class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between">
+                    <span class="text-xs font-medium text-amber-200">Total Tagihan Pesanan:</span>
+                    <span id="modalTotalAmount" class="font-mono font-bold text-base text-amber-400">Rp 0</span>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeCheckoutModal()" class="px-4 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-800 rounded-xl transition-colors">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 text-sm font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 rounded-xl shadow-md transition-colors flex items-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>Buat Pesanan Sekarang</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Order Success View (Hidden initially) -->
+            <div id="orderSuccessView" class="hidden p-8 text-center space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto">
+                    <i data-lucide="check" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-mono bg-slate-950 text-amber-400 border border-slate-800 px-2.5 py-1 rounded-md" id="orderInvoiceCode">INV-2026-8841</span>
+                    <h4 class="text-xl font-bold text-white mt-2">Pesanan Berhasil Dibuat!</h4>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Tim gudang kami sedang menyiapkan kemasan anti-statis untuk komponen elektronik Anda.
+                    </p>
+                </div>
+                <button onclick="finishOrderAndReset()" class="w-full py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold rounded-xl transition-colors">
+                    Selesai & Kembali Belanja
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-amber-500/40 flex items-center gap-3 text-sm">
+            <div class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <span id="toastMessage">Produk ditambahkan ke keranjang</span>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC & TECHNICAL SVG LIBRARY ==================== -->
+    <script>
+        // LIBRARY ILUSTRASI SVG TEKNIS KOMPONEN ELEKTRONIK REALISTIS & ANTI-ERROR
+        const componentSVGs = {
+            esp32: `
+                <svg viewBox="0 0 240 160" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="pcbDark" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#1e293b"/>
+                            <stop offset="100%" stop-color="#0f172a"/>
+                        </linearGradient>
+                        <linearGradient id="shieldMetal" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#e2e8f0"/>
+                            <stop offset="50%" stop-color="#94a3b8"/>
+                            <stop offset="100%" stop-color="#64748b"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- PCB Board -->
+                    <rect x="35" y="24" width="170" height="112" rx="8" fill="url(#pcbDark)" stroke="#38bdf8" stroke-width="1.5"/>
+                    <!-- PCB Antenna Trace -->
+                    <path d="M45 45 H62 V55 H48 V65 H62 V75 H48 V85 H62 V95 H48 V110" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- ESP-WROOM-32 Metal Shield -->
+                    <rect x="72" y="38" width="84" height="84" rx="4" fill="url(#shieldMetal)" stroke="#cbd5e1" stroke-width="1"/>
+                    <text x="114" y="75" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="9" font-weight="bold">ESP-WROOM-32</text>
+                    <text x="114" y="88" text-anchor="middle" fill="#334155" font-family="monospace" font-size="6.5">WiFi + BT DualCore</text>
+                    <!-- Micro USB Connector -->
+                    <rect x="192" y="62" width="18" height="36" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+                    <!-- Voltage Regulator & CP2102 -->
+                    <rect x="166" y="45" width="16" height="16" rx="2" fill="#020617" stroke="#64748b" stroke-width="0.8"/>
+                    <rect x="166" y="98" width="14" height="12" rx="1.5" fill="#020617" stroke="#64748b" stroke-width="0.8"/>
+                    <!-- Tactile Buttons (EN & BOOT) -->
+                    <rect x="168" y="29" width="10" height="8" rx="1.5" fill="#f8fafc"/><circle cx="173" cy="33" r="2.2" fill="#0f172a"/>
+                    <rect x="168" y="123" width="10" height="8" rx="1.5" fill="#f8fafc"/><circle cx="173" cy="127" r="2.2" fill="#0f172a"/>
+                    <!-- Gold Header Pins Top & Bottom -->
+                    <g fill="#fbbf24">
+                        <circle cx="48" cy="29" r="2.4"/><circle cx="58" cy="29" r="2.4"/><circle cx="68" cy="29" r="2.4"/><circle cx="78" cy="29" r="2.4"/><circle cx="88" cy="29" r="2.4"/>
+                        <circle cx="98" cy="29" r="2.4"/><circle cx="108" cy="29" r="2.4"/><circle cx="118" cy="29" r="2.4"/><circle cx="128" cy="29" r="2.4"/><circle cx="138" cy="29" r="2.4"/>
+                        <circle cx="48" cy="131" r="2.4"/><circle cx="58" cy="131" r="2.4"/><circle cx="68" cy="131" r="2.4"/><circle cx="78" cy="131" r="2.4"/><circle cx="88" cy="131" r="2.4"/>
+                        <circle cx="98" cy="131" r="2.4"/><circle cx="108" cy="131" r="2.4"/><circle cx="118" cy="131" r="2.4"/><circle cx="128" cy="131" r="2.4"/><circle cx="138" cy="131" r="2.4"/>
+                    </g>
+                    <!-- Power LED Glow -->
+                    <circle cx="185" cy="52" r="2.5" fill="#ef4444"/>
+                </svg>`,
+            arduino: `
+                <svg viewBox="0 0 240 160" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Blue Uno PCB -->
+                    <path d="M35 24 H192 L205 37 V123 L192 136 H35 Z" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5"/>
+                    <!-- USB Type-B Port -->
+                    <rect x="24" y="36" width="32" height="28" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+                    <!-- DC Barrel Jack -->
+                    <rect x="24" y="96" width="34" height="26" rx="2" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+                    <!-- ATmega328P DIP-28 Chip -->
+                    <rect x="92" y="88" width="88" height="22" rx="2" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+                    <text x="136" y="102" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="7.5">ATMEGA328P-PU</text>
+                    <!-- Female Pin Headers -->
+                    <rect x="72" y="28" width="110" height="9" rx="1" fill="#0f172a"/>
+                    <rect x="88" y="123" width="94" height="9" rx="1" fill="#0f172a"/>
+                    <!-- Crystal Oscillator 16MHz -->
+                    <rect x="74" y="64" width="16" height="7" rx="3.5" fill="#e2e8f0"/>
+                    <!-- Reset Button -->
+                    <rect x="180" y="32" width="11" height="11" rx="2" fill="#f8fafc"/><circle cx="185.5" cy="37.5" r="3" fill="#ef4444"/>
+                    <!-- UNO Label -->
+                    <text x="135" y="62" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold">UNO R3</text>
+                    <circle cx="165" cy="58" r="2.5" fill="#4ade80"/>
+                </svg>`,
+            ic: `
+                <svg viewBox="0 0 240 160" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Metallic DIP-8 / DIP-16 IC Legs Top -->
+                    <g fill="#cbd5e1">
+                        <rect x="68" y="34" width="8" height="18" rx="1"/><rect x="92" y="34" width="8" height="18" rx="1"/>
+                        <rect x="116" y="34" width="8" height="18" rx="1"/><rect x="140" y="34" width="8" height="18" rx="1"/>
+                        <rect x="164" y="34" width="8" height="18" rx="1"/>
+                        <!-- Legs Bottom -->
+                        <rect x="68" y="108" width="8" height="18" rx="1"/><rect x="92" y="108" width="8" height="18" rx="1"/>
+                        <rect x="116" y="108" width="8" height="18" rx="1"/><rect x="140" y="108" width="8" height="18" rx="1"/>
+                        <rect x="164" y="108" width="8" height="18" rx="1"/>
+                    </g>
+                    <!-- Epoxy Black Body -->
+                    <rect x="54" y="48" width="132" height="64" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+                    <!-- Pin 1 Notch -->
+                    <path d="M54 70 A 10 10 0 0 1 54 90" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+                    <circle cx="67" cy="98" r="3" fill="#475569"/>
+                    <text x="122" y="77" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="12" font-weight="bold">MCP602-I/P</text>
+                    <text x="122" y="93" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="8">DUAL OP-AMP IC</text>
+                </svg>`,
+            ultrasonic: `
+                <svg viewBox="0 0 240 160" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Blue Ultrasonic PCB -->
+                    <rect x="36" y="34" width="168" height="82" rx="6" fill="#1d4ed8" stroke="#60a5fa" stroke-width="1.5"/>
+                    <!-- Left Transducer (T) -->
+                    <circle cx="80" cy="75" r="28" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+                    <circle cx="80" cy="75" r="21" fill="#1e293b"/>
+                    <circle cx="80" cy="75" r="15" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2 2"/>
+                    <!-- Right Transducer (R) -->
+                    <circle cx="160" cy="75" r="28" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+                    <circle cx="160" cy="75" r="21" fill="#1e293b"/>
+                    <circle cx="160" cy="75" r="15" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2 2"/>
+                    <!-- Crystal 4.000MHz -->
+                    <rect x="111" y="42" width="18" height="8" rx="4" fill="#e2e8f0"/>
+                    <text x="120" y="108" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">HC-SR04 / HY-SRF05</text>
+                    <!-- 4 Pins Bottom -->
+                    <g fill="#fbbf24">
+                        <rect x="103" y="116" width="4" height="16"/><rect x="113" y="116" width="4" height="16"/>
+                        <rect x="123" y="116" width="4" height="16"/><rect x="133" y="116" width="4" height="16"/>
+                    </g>
+                </svg>`,
+            multimeter: `
+                <svg viewBox="0 0 240 160" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Yellow/Dark Protective Holster -->
+                    <rect x="76" y="14" width="88" height="132" rx="14" fill="#f59e0b" stroke="#fbbf24" stroke-width="1.5"/>
+                    <rect x="83" y="21" width="74" height="118" rx="10" fill="#1e293b"/>
+                    <!-- LCD Backlit Screen -->
+                    <rect x="91" y="29" width="58" height="32" rx="4" fill="#0ea5e9" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1"/>
+                    <text x="142" y="51" text-anchor="end" fill="#38bdf8" font-family="monospace" font-size="14" font-weight="bold">12.48V</text>
+                    <!-- Rotary Dial -->
+                    <circle cx="120" cy="88" r="20" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+                    <rect x="117" y="70" width="6" height="36" rx="2" fill="#f59e0b" transform="rotate(-28 120 88)"/>
+                    <!-- Banana Jacks -->
+                    <circle cx="100" cy="123" r="5" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+                    <circle cx="120" cy="123" r="5" fill="#ef4444" stroke="#fca5a5" stroke-width="1.5"/>
+                    <circle cx="140" cy="123" r="5" fill="#ef4444" stroke="#fca5a5" stroke-width="1.5"/>
+                </svg>`,
+            breadboard: `
+                <svg viewBox="0 0 240 160" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                    <!-- White Breadboard Body -->
+                    <rect x="30" y="34" width="180" height="84" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <!-- Power Rail Lines -->
+                    <line x1="38" y1="42" x2="202" y2="42" stroke="#ef4444" stroke-width="1.5"/>
+                    <line x1="38" y1="48" x2="202" y2="48" stroke="#3b82f6" stroke-width="1.5"/>
+                    <line x1="38" y1="104" x2="202" y2="104" stroke="#ef4444" stroke-width="1.5"/>
+                    <line x1="38" y1="110" x2="202" y2="110" stroke="#3b82f6" stroke-width="1.5"/>
+                    <!-- Center DIP Channel -->
+                    <rect x="32" y="72" width="176" height="8" fill="#e2e8f0"/>
+                    <!-- Pin Matrix Dots -->
+                    <g fill="#475569">
+                        <circle cx="50" cy="58" r="1.8"/><circle cx="62" cy="58" r="1.8"/><circle cx="74" cy="58" r="1.8"/><circle cx="86" cy="58" r="1.8"/><circle cx="98" cy="58" r="1.8"/><circle cx="110" cy="58" r="1.8"/><circle cx="122" cy="58" r="1.8"/><circle cx="134" cy="58" r="1.8"/><circle cx="146" cy="58" r="1.8"/><circle cx="158" cy="58" r="1.8"/><circle cx="170" cy="58" r="1.8"/><circle cx="182" cy="58" r="1.8"/>
+                        <circle cx="50" cy="65" r="1.8"/><circle cx="62" cy="65" r="1.8"/><circle cx="74" cy="65" r="1.8"/><circle cx="86" cy="65" r="1.8"/><circle cx="98" cy="65" r="1.8"/><circle cx="110" cy="65" r="1.8"/><circle cx="122" cy="65" r="1.8"/><circle cx="134" cy="65" r="1.8"/><circle cx="146" cy="65" r="1.8"/><circle cx="158" cy="65" r="1.8"/><circle cx="170" cy="65" r="1.8"/><circle cx="182" cy="65" r="1.8"/>
+                        <circle cx="50" cy="87" r="1.8"/><circle cx="62" cy="87" r="1.8"/><circle cx="74" cy="87" r="1.8"/><circle cx="86" cy="87" r="1.8"/><circle cx="98" cy="87" r="1.8"/><circle cx="110" cy="87" r="1.8"/><circle cx="122" cy="87" r="1.8"/><circle cx="134" cy="87" r="1.8"/><circle cx="146" cy="87" r="1.8"/><circle cx="158" cy="87" r="1.8"/><circle cx="170" cy="87" r="1.8"/><circle cx="182" cy="87" r="1.8"/>
+                        <circle cx="50" cy="94" r="1.8"/><circle cx="62" cy="94" r="1.8"/><circle cx="74" cy="94" r="1.8"/><circle cx="86" cy="94" r="1.8"/><circle cx="98" cy="94" r="1.8"/><circle cx="110" cy="94" r="1.8"/><circle cx="122" cy="94" r="1.8"/><circle cx="134" cy="94" r="1.8"/><circle cx="146" cy="94" r="1.8"/><circle cx="158" cy="94" r="1.8"/><circle cx="170" cy="94" r="1.8"/><circle cx="182" cy="94" r="1.8"/>
+                    </g>
+                    <!-- Colorful Jumper Wires -->
+                    <path d="M62 58 C 62 18, 122 18, 122 42" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M98 87 C 98 138, 158 138, 158 104" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M134 65 C 145 25, 175 25, 182 87" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>`,
+            solder: `
+                <svg viewBox="0 0 240 160" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Station Box -->
+                    <rect x="34" y="42" width="96" height="84" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+                    <!-- Digital Temp Screen -->
+                    <rect x="46" y="54" width="72" height="26" rx="4" fill="#020617" stroke="#334155" stroke-width="1"/>
+                    <text x="82" y="72" text-anchor="middle" fill="#f59e0b" font-family="monospace" font-size="14" font-weight="bold">350°C</text>
+                    <!-- Control Knob -->
+                    <circle cx="82" cy="102" r="12" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+                    <line x1="82" y1="102" x2="89" y2="94" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Coiled Cord -->
+                    <path d="M130 112 Q 150 132, 165 108" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Soldering Iron Wand -->
+                    <g transform="rotate(-32 175 72)">
+                        <rect x="148" y="65" width="44" height="14" rx="4" fill="#f59e0b"/>
+                        <rect x="192" y="68" width="22" height="8" fill="#cbd5e1"/>
+                        <polygon points="214,69 228,72 214,75" fill="#fbbf24"/>
+                    </g>
+                </svg>`,
+            passive: `
+                <svg viewBox="0 0 240 160" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Axial Resistor 10k Ohm -->
+                    <line x1="32" y1="48" x2="208" y2="48" stroke="#cbd5e1" stroke-width="3"/>
+                    <rect x="74" y="36" width="92" height="24" rx="8" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+                    <!-- Color Bands: Brown, Black, Orange, Gold -->
+                    <rect x="88" y="36" width="6" height="24" fill="#78350f"/>
+                    <rect x="104" y="36" width="6" height="24" fill="#0f172a"/>
+                    <rect x="120" y="36" width="6" height="24" fill="#f97316"/>
+                    <rect x="148" y="36" width="6" height="24" fill="#fbbf24"/>
+                    <!-- Electrolytic Capacitor -->
+                    <rect x="64" y="84" width="38" height="44" rx="5" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+                    <rect x="92" y="84" width="8" height="44" rx="2" fill="#cbd5e1"/>
+                    <text x="78" y="110" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="8">100uF</text>
+                    <line x1="76" y1="128" x2="76" y2="146" stroke="#cbd5e1" stroke-width="2.5"/>
+                    <line x1="90" y1="128" x2="90" y2="142" stroke="#cbd5e1" stroke-width="2.5"/>
+                    <!-- Ceramic Capacitor -->
+                    <ellipse cx="156" cy="102" rx="16" ry="14" fill="#f59e0b" stroke="#d97706" stroke-width="1.5"/>
+                    <text x="156" y="105" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="8" font-weight="bold">104</text>
+                    <line x1="150" y1="116" x2="150" y2="142" stroke="#cbd5e1" stroke-width="2"/>
+                    <line x1="162" y1="116" x2="162" y2="142" stroke="#cbd5e1" stroke-width="2"/>
+                </svg>`,
+            bme280: `
+                <svg viewBox="0 0 240 160" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Purple Precision Sensor PCB -->
+                    <rect x="64" y="26" width="112" height="96" rx="10" fill="#581c87" stroke="#c084fc" stroke-width="1.5"/>
+                    <!-- BME280 Metal MEMS Package -->
+                    <rect x="104" y="52" width="32" height="32" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+                    <circle cx="126" cy="62" r="2.2" fill="#0f172a"/>
+                    <text x="120" y="102" text-anchor="middle" fill="#f3e8ff" font-family="monospace" font-size="9" font-weight="bold">BME280 I2C/SPI</text>
+                    <!-- Mounting Holes -->
+                    <circle cx="78" cy="40" r="5" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+                    <circle cx="162" cy="40" r="5" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+                    <!-- Gold Header Pins -->
+                    <g fill="#fbbf24">
+                        <rect x="88" y="122" width="5" height="16"/><rect x="102" y="122" width="5" height="16"/>
+                        <rect x="116" y="122" width="5" height="16"/><rect x="130" y="122" width="5" height="16"/>
+                        <rect x="144" y="122" width="5" height="16"/>
+                    </g>
+                </svg>`,
+            buck: `
+                <svg viewBox="0 0 240 160" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Blue DC-DC PCB -->
+                    <rect x="40" y="36" width="160" height="88" rx="6" fill="#0369a1" stroke="#38bdf8" stroke-width="1.5"/>
+                    <!-- Toroid Inductor -->
+                    <rect x="62" y="54" width="38" height="38" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="81" y="76" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="10" font-weight="bold">330</text>
+                    <!-- LM2596 IC -->
+                    <rect x="114" y="52" width="26" height="24" rx="2" fill="#0f172a"/>
+                    <!-- Multi-turn Brass Trimpot -->
+                    <rect x="154" y="50" width="24" height="24" rx="2" fill="#2563eb" stroke="#93c5fd" stroke-width="1"/>
+                    <circle cx="166" cy="62" r="5" fill="#fbbf24"/>
+                    <line x1="163" y1="62" x2="169" y2="62" stroke="#0f172a" stroke-width="1.5"/>
+                    <!-- Input & Output Capacitors -->
+                    <circle cx="64" cy="106" r="10" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+                    <circle cx="174" cy="106" r="10" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+                    <text x="120" y="112" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="8.5" font-weight="bold">LM2596 DC-DC</text>
+                </svg>`,
+            relay: `
+                <svg viewBox="0 0 240 160" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Dark PCB -->
+                    <rect x="42" y="32" width="156" height="96" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+                    <!-- Blue Songle Relay Cubes -->
+                    <rect x="64" y="46" width="48" height="44" rx="3" fill="#0284c7" stroke="#38bdf8" stroke-width="1"/>
+                    <text x="88" y="66" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="7" font-weight="bold">SRD-05VDC</text>
+                    <text x="88" y="77" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="6">10A 250VAC</text>
+                    <rect x="128" y="46" width="48" height="44" rx="3" fill="#0284c7" stroke="#38bdf8" stroke-width="1"/>
+                    <text x="152" y="66" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="7" font-weight="bold">SRD-05VDC</text>
+                    <text x="152" y="77" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="6">10A 250VAC</text>
+                    <!-- Green Screw Terminals -->
+                    <rect x="60" y="98" width="56" height="20" rx="2" fill="#16a34a"/>
+                    <rect x="124" y="98" width="56" height="20" rx="2" fill="#16a34a"/>
+                    <g fill="#cbd5e1">
+                        <circle cx="72" cy="108" r="3.5"/><circle cx="88" cy="108" r="3.5"/><circle cx="104" cy="108" r="3.5"/>
+                        <circle cx="136" cy="108" r="3.5"/><circle cx="152" cy="108" r="3.5"/><circle cx="168" cy="108" r="3.5"/>
+                    </g>
+                </svg>`,
+            stm32: `
+                <svg viewBox="0 0 240 160" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Blue Pill PCB -->
+                    <rect x="34" y="42" width="172" height="76" rx="6" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+                    <!-- ARM Cortex-M3 LQFP-48 Chip (Rotated 45 deg) -->
+                    <rect x="102" y="62" width="36" height="36" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="1.2" transform="rotate(45 120 80)"/>
+                    <text x="120" y="82" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="6.5" font-weight="bold">STM32F103</text>
+                    <!-- Micro USB -->
+                    <rect x="26" y="66" width="16" height="28" rx="2" fill="#cbd5e1"/>
+                    <!-- Boot Jumpers -->
+                    <rect x="166" y="64" width="14" height="12" fill="#fbbf24"/>
+                    <rect x="166" y="84" width="14" height="12" fill="#fbbf24"/>
+                    <!-- Gold Header Rows -->
+                    <g fill="#fbbf24">
+                        <circle cx="52" cy="48" r="2.2"/><circle cx="64" cy="48" r="2.2"/><circle cx="76" cy="48" r="2.2"/><circle cx="88" cy="48" r="2.2"/>
+                        <circle cx="100" cy="48" r="2.2"/><circle cx="112" cy="48" r="2.2"/><circle cx="124" cy="48" r="2.2"/><circle cx="136" cy="48" r="2.2"/>
+                        <circle cx="52" cy="112" r="2.2"/><circle cx="64" cy="112" r="2.2"/><circle cx="76" cy="112" r="2.2"/><circle cx="88" cy="112" r="2.2"/>
+                        <circle cx="100" cy="112" r="2.2"/><circle cx="112" cy="112" r="2.2"/><circle cx="124" cy="112" r="2.2"/><circle cx="136" cy="112" r="2.2"/>
+                    </g>
+                </svg>`
+        };
+
+        // 1. DATABASE PRODUK KOMPONEN ELEKTRONIK LENGKAP
+        const products = [
+            {
+                id: 1,
+                sku: "MCU-ESP32-V1",
+                name: "ESP32 DevKit V1 WiFi + Bluetooth Dual Core",
+                category: "Mikrokontroler",
+                price: 68000,
+                stock: 42,
+                spec: "240MHz • 30 Pin • Micro-USB",
+                visualKey: "esp32",
+                description: "Board pengembangan IoT bertenaga tinggi berbasis modul ESP-WROOM-32 dengan konektivitas WiFi 802.11 b/g/n dan Bluetooth BLE 4.2 terintegrasi.",
+                detailedSpecs: [
+                    "Prosesor: Xtensa® Dual-Core 32-bit LX6 hingga 240 MHz",
+                    "Memori: 4MB Flash SPI & 520KB SRAM Internal",
+                    "Tegangan Operasi: 3.3V Logic (Input 5V via Micro-USB / VIN)",
+                    "Antarmuka: 30 Pin (ADC, DAC, UART, SPI, I2C, PWM, Touch)"
+                ]
+            },
+            {
+                id: 2,
+                sku: "MCU-UNO-R3",
+                name: "Arduino Uno R3 ATmega328P DIP + Kabel USB",
+                category: "Mikrokontroler",
+                price: 115000,
+                stock: 25,
+                spec: "16MHz • 14 Digital I/O • 5V Logic",
+                visualKey: "arduino",
+                description: "Mikrokontroler standar industri untuk pembelajaran elektronika, otomasi, dan prototyping cepat menggunakan IC ATmega328P tipe soket DIP yang mudah diganti.",
+                detailedSpecs: [
+                    "Mikrokontroler: ATmega328P-PU (16 MHz Crystal Oscillator)",
+                    "Pin I/O: 14 Digital (6 PWM) & 6 Analog Input 10-bit",
+                    "Tegangan Rekomendasi: 7V - 12V DC Barrel Jack / 5V USB",
+                    "Kelengkapan: Sudah termasuk kabel USB Type-B"
+                ]
+            },
+            {
+                id: 3,
+                sku: "IC-MCP602-DIP8",
+                name: "IC Op-Amp MCP602-I/P Dual Rail-to-Rail DIP-8",
+                category: "Komponen Pasif",
+                price: 14500,
+                stock: 120,
+                spec: "2.7V - 6.0V • 2.8MHz • DIP-8",
+                visualKey: "ic",
+                description: "Penguat operasional (Operational Amplifier) ganda berdaya rendah dengan ayunan keluaran rail-to-rail, sangat ideal untuk pengkondisi sinyal sensor analog.",
+                detailedSpecs: [
+                    "Rentang Tegangan Suplai: 2.7V hingga 6.0V Single-Supply",
+                    "Gain Bandwidth Product: 2.8 MHz",
+                    "Kemasan: 8-Pin Plastic DIP (Through-Hole Breadboard Friendly)",
+                    "Arus Quiescent Rendah: 230 µA per amplifier"
+                ]
+            },
+            {
+                id: 4,
+                sku: "SNS-HCSR04-PRO",
+                name: "Sensor Jarak Ultrasonik HC-SR04 / HY-SRF05 Presisi",
+                category: "Sensor & Modul",
+                price: 22000,
+                stock: 64,
+                spec: "2cm - 450cm • Akurasi 2mm • 5V",
+                visualKey: "ultrasonic",
+                description: "Modul pengukur jarak non-kontak menggunakan gelombang sonar 40kHz dengan stabilitas tinggi untuk robotika penghindar rintangan dan pengukur level cairan.",
+                detailedSpecs: [
+                    "Jarak Deteksi: 2 cm hingga 450 cm (Resolusi 0.2 cm)",
+                    "Tegangan Kerja: 5V DC (Arus Siaga < 2mA)",
+                    "Sudut Pengukuran Efektif: < 15 derajat",
+                    "Pin Antarmuka: VCC, Trig, Echo, GND"
+                ]
+            },
+            {
+                id: 5,
+                sku: "TLS-DMM-830L",
+                name: "Multimeter Digital Auto-Range Backlight LCD",
+                category: "Alat & Prototyping",
+                price: 145000,
+                stock: 14,
+                spec: "AC/DC Volt • Ohm • Continuity • NCV",
+                visualKey: "multimeter",
+                description: "Alat ukur multi-fungsi presisi dengan layar LCD berlampu latar dan pelindung karet tahan benturan untuk diagnosa rangkaian PCB dan kelistrikan.",
+                detailedSpecs: [
+                    "Pengukuran Tegangan: DC 200mV-600V & AC 200V-600V",
+                    "Pengukuran Arus & Resistansi: hingga 10A DC & 20MΩ",
+                    "Fitur Tambahan: Buzzer Continuity, Uji Dioda, Data Hold",
+                    "Kelengkapan: Sepasang kabel probe merah/hitam & baterai"
+                ]
+            },
+            {
+                id: 6,
+                sku: "PRT-BB830-JMP",
+                name: "Paket Breadboard 830 Titik + 65 Kabel Jumper",
+                category: "Alat & Prototyping",
+                price: 38000,
+                stock: 50,
+                spec: "MB-102 • Male-to-Male • Tanpa Solder",
+                visualKey: "breadboard",
+                description: "Papan rangkaian percobaan tanpa solder berkualitas tinggi dengan klip kontak fosfor-perunggu tahan lama, lengkap dengan 65 kabel jumper fleksibel.",
+                detailedSpecs: [
+                    "Jumlah Titik: 830 Tie-Points (630 Terminal + 200 Power Rails)",
+                    "Ukuran Kawat Kompatibel: 20 - 29 AWG",
+                    "Fitur Belakang: Perekat busa dua sisi & klip pengunci modular",
+                    "Bonus: 65 pcs kabel jumper male-to-male aneka panjang"
+                ]
+            },
+            {
+                id: 7,
+                sku: "SLD-STN-60W",
+                name: "Solder Station Adjustable 60W + 5 Mata Solder",
+                category: "Alat & Prototyping",
+                price: 235000,
+                stock: 8,
+                spec: "200°C - 450°C • Ceramic Heater • ESD",
+                visualKey: "solder",
+                description: "Stasiun solder analog/digital dengan pemanas keramik cepat panas dan kontrol suhu presisi untuk penyolderan komponen SMD maupun through-hole.",
+                detailedSpecs: [
+                    "Daya Pemanas: 60 Watt (220V AC)",
+                    "Kontrol Suhu Variabel: 200°C hingga 450°C",
+                    "Tipe Mata Solder: Seri 900M (5 bentuk tip berbeda disertakan)",
+                    "Keamanan: Desain ESD-Safe & dudukan gagang tahan panas"
+                ]
+            },
+            {
+                id: 8,
+                sku: "PAS-KIT-RESCAP",
+                name: "Kit Resistor Metal Film 1% & Kapasitor Elco/Keramik",
+                category: "Komponen Pasif",
+                price: 55000,
+                stock: 33,
+                spec: "600 pcs Resistor + 120 pcs Kapasitor",
+                visualKey: "passive",
+                description: "Paket lengkap komponen pasif esensial untuk laboratorium elektronika, mencakup 30 nilai resistor presisi 1% serta kapasitor elektrolit dan keramik.",
+                detailedSpecs: [
+                    "Resistor: 30 nilai populer (10Ω - 1MΩ) @20 pcs, 1/4W Toleransi 1%",
+                    "Kapasitor Elektrolit: 12 nilai (0.22µF - 470µF) 16V-50V",
+                    "Kapasitor Keramik: Nilai umum 104 (100nF), 22pF, 10nF",
+                    "Kemasan: Terorganisir per nilai dengan label jelas"
+                ]
+            },
+            {
+                id: 9,
+                sku: "SNS-BME280-I2C",
+                name: "Modul Sensor Suhu, Kelembaban & Tekanan BME280",
+                category: "Sensor & Modul",
+                price: 49000,
+                stock: 19,
+                spec: "I2C / SPI • 3.3V • Barometric Alt.",
+                visualKey: "bme280",
+                description: "Sensor lingkungan presisi tinggi dari Bosch yang mampu mengukur suhu udara, kelembaban relatif, dan tekanan barometrik untuk stasiun cuaca IoT.",
+                detailedSpecs: [
+                    "Rentang Suhu: -40°C hingga +85°C (Akurasi ±1.0°C)",
+                    "Kelembaban & Tekanan: 0-100% RH & 300-1100 hPa",
+                    "Antarmuka Komunikasi: I2C (Alamat 0x76/0x77) & SPI",
+                    "Tegangan Operasi: 1.8V - 3.6V DC"
+                ]
+            },
+            {
+                id: 10,
+                sku: "PWR-LM2596-BUCK",
+                name: "Modul Step-Down DC-DC LM2596 3A Adjustable",
+                category: "Sensor & Modul",
+                price: 16000,
+                stock: 85,
+                spec: "In 4V-35V • Out 1.25V-30V • Eff 92%",
+                visualKey: "buck",
+                description: "Konverter penurun tegangan DC-DC efisiensi tinggi dengan potensiometer multi-turn presisi untuk menurunkan tegangan baterai 12V/24V ke 5V atau 3.3V.",
+                detailedSpecs: [
+                    "Tegangan Input: 4.0V - 35V DC (Input harus > Output min 1.5V)",
+                    "Tegangan Output: 1.25V - 30V DC (Dapat diatur via trimpot)",
+                    "Arus Keluaran Maksimal: 3A (Gunakan heatsink di atas 2A)",
+                    "Frekuensi Switching: 150 kHz"
+                ]
+            },
+            {
+                id: 11,
+                sku: "MOD-RLY-2CH5V",
+                name: "Modul Relay 2 Channel 5V Optocoupler High/Low",
+                category: "Sensor & Modul",
+                price: 24000,
+                stock: 46,
+                spec: "5V Trigger • Beban 10A 250VAC • Isolasi",
+                visualKey: "relay",
+                description: "Sakelar elektromagnetik 2 kanal yang dilengkapi isolasi optocoupler untuk mengendalikan peralatan listrik AC 220V secara aman dari mikrokontroler.",
+                detailedSpecs: [
+                    "Tegangan Koil: 5V DC (Arus trigger 5mA)",
+                    "Kapasitas Kontak: 10A 250V AC / 10A 30V DC (NO & NC)",
+                    "Proteksi: Isolasi Optocoupler & Dioda Freewheeling",
+                    "Mode Trigger: Dapat dipilih High-Level atau Low-Level via jumper"
+                ]
+            },
+            {
+                id: 12,
+                sku: "MCU-STM32-F103",
+                name: "STM32F103C8T6 ARM Cortex-M3 Blue Pill Board",
+                category: "Mikrokontroler",
+                price: 44000,
+                stock: 9,
+                spec: "72MHz • 64KB Flash • 20KB SRAM • 3.3V",
+                visualKey: "stm32",
+                description: "Board mikrokontroler 32-bit ARM Cortex-M3 berkecepatan 72MHz dengan periferal lengkap (CAN, USB, dual ADC 12-bit) untuk kendali motor dan DSP.",
+                detailedSpecs: [
+                    "Inti CPU: ARM® 32-bit Cortex®-M3 72 MHz",
+                    "Memori: 64 KB Flash Memory & 20 KB SRAM",
+                    "ADC: 2x 12-bit ADC (10 kanal input analog)",
+                    "Antarmuka Debug: SWD Header & Micro-USB"
+                ]
+            }
+        ];
+
+        const categories = [
+            "Semua",
+            "Mikrokontroler",
+            "Sensor & Modul",
+            "Komponen Pasif",
+            "Alat & Prototyping"
+        ];
+
+        // 2. APPLICATION STATE
+        let state = {
+            selectedCategory: "Semua",
+            searchQuery: "",
+            sortBy: "featured",
+            cart: [] // { productId, quantity }
+        };
+
+        // 3. HELPER FORMAT RUPIAH
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(number);
+        }
+
+        // 4. RENDER CATEGORY FILTER PILLS
+        function renderCategories() {
+            const container = document.getElementById('categoryContainer');
+            container.innerHTML = categories.map(cat => {
+                const isActive = state.selectedCategory === cat;
+                const activeClasses = isActive
+                    ? "bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold border-amber-400 shadow-md shadow-amber-500/20"
+                    : "bg-slate-900/90 text-slate-300 border-slate-800 hover:border-amber-400/50 hover:text-amber-300";
+
+                return `
+                    <button 
+                        onclick="filterCategory('${cat}')"
+                        class="px-4 py-2 rounded-xl text-sm font-medium border whitespace-nowrap transition-all ${activeClasses}"
+                    >
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // 5. FILTER, SEARCH & SORT LOGIC
+        function getFilteredProducts() {
+            let filtered = products.filter(item => {
+                const matchesCategory = state.selectedCategory === "Semua" || item.category === state.selectedCategory;
+                const query = state.searchQuery.toLowerCase().trim();
+                const matchesSearch = !query || 
+                    item.name.toLowerCase().includes(query) || 
+                    item.sku.toLowerCase().includes(query) ||
+                    item.spec.toLowerCase().includes(query) ||
+                    item.category.toLowerCase().includes(query);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (state.sortBy === "price-asc") {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (state.sortBy === "price-desc") {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (state.sortBy === "name-asc") {
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            return filtered;
+        }
+
+        // 6. RENDER PRODUCT GRID WITH DETAILED TECHNICAL ILLUSTRATIONS
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countText = document.getElementById('productCountText');
+            const resetBtn = document.getElementById('resetFilterBtn');
+
+            const filteredProducts = getFilteredProducts();
+            countText.textContent = `Menampilkan ${filteredProducts.length} dari ${products.length} komponen`;
+
+            if (state.selectedCategory !== "Semua" || state.searchQuery !== "") {
+                resetBtn.classList.remove('hidden');
+                resetBtn.classList.add('inline-flex');
+            } else {
+                resetBtn.classList.add('hidden');
+                resetBtn.classList.remove('inline-flex');
+            }
+
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filteredProducts.map(product => {
+                const isLowStock = product.stock <= 10;
+                const stockBadge = isLowStock
+                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">Sisa ${product.stock}</span>`
+                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Stok: ${product.stock}</span>`;
+
+                const svgIllustration = componentSVGs[product.visualKey] || componentSVGs.ic;
+
+                return `
+                    <article class="group bg-slate-900/90 rounded-2xl border border-slate-800 overflow-hidden hover:shadow-2xl hover:shadow-amber-500/10 hover:border-amber-400/50 transition-all duration-300 flex flex-col backdrop-blur-sm">
+                        <!-- Product Technical Illustration Container -->
+                        <div onclick="openProductDetail(${product.id})" class="relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 p-4 cursor-pointer overflow-hidden flex items-center justify-center">
+                            <!-- Subtle Radial Glow Behind Component -->
+                            <div class="absolute w-32 h-32 rounded-full bg-amber-500/10 blur-2xl group-hover:bg-amber-400/20 transition-colors"></div>
+                            <div class="w-full h-full relative z-10 group-hover:scale-105 transition-transform duration-500">
+                                ${svgIllustration}
+                            </div>
+                            <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">
+                                ${product.sku}
+                            </span>
+                            <span class="absolute bottom-2.5 right-2.5 z-20 opacity-0 group-hover:opacity-100 transition-opacity px-2 py-1 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-mono">
+                                Detail Spec
+                            </span>
+                        </div>
+
+                        <!-- Product Details -->
+                        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="text-xs font-medium text-amber-400">${product.category}</span>
+                                    ${stockBadge}
+                                </div>
+                                <h3 onclick="openProductDetail(${product.id})" class="cursor-pointer font-bold text-white text-base leading-snug group-hover:text-amber-300 transition-colors line-clamp-2">
+                                    ${product.name}
+                                </h3>
+                                <p class="text-xs font-mono text-slate-400 mt-2 bg-slate-950/80 px-2.5 py-1.5 rounded-lg border border-slate-800">
+                                    ${product.spec}
+                                </p>
+                            </div>
+
+                            <!-- Price & CTA -->
+                            <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="text-[11px] text-slate-400 block">Harga Satuan</span>
+                                    <span class="font-mono font-bold text-lg text-amber-400">${formatRupiah(product.price)}</span>
+                                </div>
+
+                                <button 
+                                    onclick="addToCart(${product.id})"
+                                    class="inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 active:scale-95 text-slate-950 text-xs font-bold px-3.5 py-2.5 rounded-xl transition-all shadow-md shadow-amber-500/15"
+                                    title="Tambah ke Keranjang"
+                                >
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>Keranjang</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // 7. PRODUCT DETAIL MODAL FUNCTIONS
+        function openProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('detailModalSku').textContent = product.sku;
+            document.getElementById('detailModalCategory').textContent = product.category;
+            document.getElementById('detailModalTitle').textContent = product.name;
+            document.getElementById('detailModalDesc').textContent = product.description;
+            document.getElementById('detailModalStock').textContent = `Stok: ${product.stock} pcs`;
+            document.getElementById('detailModalPrice').textContent = formatRupiah(product.price);
+            document.getElementById('detailModalVisual').innerHTML = componentSVGs[product.visualKey] || componentSVGs.ic;
+
+            const specsList = document.getElementById('detailModalSpecsList');
+            specsList.innerHTML = (product.detailedSpecs || [product.spec]).map(s => `
+                <li class="flex items-start gap-2">
+                    <span class="text-amber-400 mt-0.5">•</span>
+                    <span>${s}</span>
+                </li>
+            `).join('');
+
+            const addBtn = document.getElementById('detailModalAddBtn');
+            addBtn.onclick = () => {
+                addToCart(product.id);
+                closeProductDetail();
+            };
+
+            const modal = document.getElementById('productDetailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeProductDetail() {
+            const modal = document.getElementById('productDetailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 8. FILTER & SEARCH HANDLERS
+        function filterCategory(category) {
+            state.selectedCategory = category;
+            renderCategories();
+            renderProducts();
+        }
+
+        function handleSearch(value) {
+            state.searchQuery = value;
+            document.getElementById('searchInputDesktop').value = value;
+            document.getElementById('searchInputMobile').value = value;
+            renderProducts();
+        }
+
+        function handleSort(value) {
+            state.sortBy = value;
+            renderProducts();
+        }
+
+        function resetFilters() {
+            state.selectedCategory = "Semua";
+            state.searchQuery = "";
+            state.sortBy = "featured";
+            document.getElementById('searchInputDesktop').value = "";
+            document.getElementById('searchInputMobile').value = "";
+            document.getElementById('sortSelect').value = "featured";
+            renderCategories();
+            renderProducts();
+        }
+
+        // 9. SHOPPING CART FUNCTIONS
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = state.cart.find(item => item.productId === productId);
+            if (existingItem) {
+                if (existingItem.quantity < product.stock) {
+                    existingItem.quantity += 1;
+                    showToast(`Jumlah "${product.name}" diperbarui`);
+                } else {
+                    showToast(`Stok maksimal (${product.stock} pcs) tercapai`);
+                    return;
+                }
+            } else {
+                state.cart.push({ productId, quantity: 1 });
+                showToast(`"${product.name}" masuk keranjang`);
+            }
+
+            updateCartUI();
+        }
+
+        function updateQuantity(productId, delta) {
+            const index = state.cart.findIndex(item => item.productId === productId);
+            if (index === -1) return;
+
+            const product = products.find(p => p.id === productId);
+            const newQty = state.cart[index].quantity + delta;
+
+            if (newQty <= 0) {
+                state.cart.splice(index, 1);
+            } else if (newQty <= product.stock) {
+                state.cart[index].quantity = newQty;
+            } else {
+                showToast(`Stok tersedia hanya ${product.stock} pcs`);
+                return;
+            }
+
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            state.cart = state.cart.filter(item => item.productId !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cartBadge');
+            const container = document.getElementById('cartItemsContainer');
+            const totalItemsEl = document.getElementById('cartTotalItems');
+            const totalPriceEl = document.getElementById('cartTotalPrice');
+            const shippingEl = document.getElementById('cartShippingText');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            const totalQty = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+            badge.textContent = totalQty;
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-800 text-amber-400 flex items-center justify-center mb-3">
+                            <i data-lucide="shopping-cart" class="w-8 h-8"></i>
+                        </div>
+                        <p class="font-semibold text-white">Keranjang masih kosong</p>
+                        <p class="text-xs text-slate-400 mt-1 max-w-xs">Pilih komponen elektronik dari katalog untuk mulai merakit proyek Anda.</p>
+                    </div>
+                `;
+                totalItemsEl.textContent = "0 pcs";
+                totalPriceEl.textContent = "Rp 0";
+                shippingEl.textContent = "-";
+                checkoutBtn.disabled = true;
+                lucide.createIcons();
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            let subtotal = 0;
+
+            container.innerHTML = state.cart.map(cartItem => {
+                const product = products.find(p => p.id === cartItem.productId);
+                const itemTotal = product.price * cartItem.quantity;
+                subtotal += itemTotal;
+                const thumbSvg = componentSVGs[product.visualKey] || componentSVGs.ic;
+
+                return `
+                    <div class="flex gap-3.5 p-3.5 rounded-xl bg-slate-950/90 border border-slate-800">
+                        <div class="w-16 h-16 rounded-lg bg-slate-900 border border-slate-800 p-1.5 flex items-center justify-center shrink-0">
+                            ${thumbSvg}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between items-start gap-2">
+                                <h4 class="text-xs font-bold text-white line-clamp-2">${product.name}</h4>
+                                <button onclick="removeFromCart(${product.id})" class="text-slate-400 hover:text-rose-400 p-0.5" title="Hapus">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs font-mono text-amber-400 font-semibold mt-1">${formatRupiah(product.price)}</p>
+                            
+                            <div class="flex items-center justify-between mt-2.5">
+                                <div class="inline-flex items-center bg-slate-900 border border-slate-700 rounded-lg">
+                                    <button onclick="updateQuantity(${product.id}, -1)" class="px-2.5 py-1 text-slate-300 hover:bg-slate-800 rounded-l-lg font-bold text-xs">-</button>
+                                    <span class="px-2.5 py-1 text-xs font-mono font-semibold text-white">${cartItem.quantity}</span>
+                                    <button onclick="updateQuantity(${product.id}, 1)" class="px-2.5 py-1 text-slate-300 hover:bg-slate-800 rounded-r-lg font-bold text-xs">+</button>
+                                </div>
+                                <span class="text-xs font-mono font-bold text-slate-200">${formatRupiah(itemTotal)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const isFreeShipping = subtotal >= 250000;
+            const shippingCost = isFreeShipping ? 0 : 15000;
+            const grandTotal = subtotal + shippingCost;
+
+            totalItemsEl.textContent = `${totalQty} pcs`;
+            shippingEl.textContent = isFreeShipping ? "Gratis Ongkir" : formatRupiah(shippingCost);
+            shippingEl.className = isFreeShipping ? "font-mono font-medium text-emerald-400" : "font-mono font-medium text-slate-300";
+            totalPriceEl.textContent = formatRupiah(grandTotal);
+            document.getElementById('modalTotalAmount').textContent = formatRupiah(grandTotal);
+
+            lucide.createIcons();
+        }
+
+        // 10. DRAWER & MODAL CONTROLS
+        function toggleCart(open) {
+            const drawer = document.getElementById('cartDrawer');
+            const backdrop = document.getElementById('cartDrawerBackdrop');
+
+            if (open) {
+                backdrop.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => backdrop.classList.add('hidden'), 300);
+            }
+        }
+
+        function openCheckoutModal() {
+            toggleCart(false);
+            const modal = document.getElementById('checkoutModal');
+            document.getElementById('checkoutForm').classList.remove('hidden');
+            document.getElementById('orderSuccessView').classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitOrder(event) {
+            event.preventDefault();
+            const randomInv = "INV-2026-" + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('orderInvoiceCode').textContent = randomInv;
+            document.getElementById('checkoutForm').classList.add('hidden');
+            document.getElementById('orderSuccessView').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function finishOrderAndReset() {
+            state.cart = [];
+            updateCartUI();
+            document.getElementById('checkoutForm').reset();
+            closeCheckoutModal();
+            showToast("Terima kasih telah berbelanja di VoltTech!");
+        }
+
+        // 11. TOAST NOTIFICATION
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const msgEl = document.getElementById('toastMessage');
+            msgEl.textContent = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // INITIALIZE APP
+        window.addEventListener('DOMContentLoaded', () => {
+            const heroContainer = document.getElementById('heroSvgContainer');
+            if (heroContainer) heroContainer.innerHTML = componentSVGs.esp32;
+            renderCategories();
+            renderProducts();
+            updateCartUI();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
