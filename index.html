@@ -264,16 +264,8 @@
                             </div>
                             <span class="text-xs font-mono text-amber-300">HARDWARE_SHOWCASE // ESP32-WROOM</span>
                         </div>
-                        <div class="relative rounded-xl overflow-hidden bg-slate-950/90 border border-amber-500/25 mb-4 aspect-[16/10] flex items-center justify-center" id="heroShowcaseContainer">
-                            <!-- Real ESP32 Photo with Automatic Fallback -->
-                            <img
-                                id="heroProductImg"
-                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/ESP32_Espressif_ESP-WROOM-32_Dev_Board.jpg/960px-ESP32_Espressif_ESP-WROOM-32_Dev_Board.jpg"
-                                alt="ESP32 DevKit V1 WiFi + Bluetooth"
-                                loading="lazy"
-                                onerror="handleImageFallback(this, 1)"
-                                class="w-full h-full object-cover"
-                            >
+                        <div class="relative rounded-xl overflow-hidden bg-slate-950/90 border border-amber-500/25 mb-4 aspect-[16/10] flex items-center justify-center p-4" id="heroShowcaseContainer">
+                            <!-- Ilustrasi ESP32 otomatis tampil di sini (atau ganti dengan <img src="img/esp32.jpg"> jika sudah punya file lokal) -->
                         </div>
                         <div class="flex flex-wrap items-center justify-between gap-3">
                             <div>
@@ -387,12 +379,12 @@
             </button>
         </div>
 
-        <!-- Product Grid (Explicit HTML Cards with img/... paths) -->
+        <!-- Product Grid (Explicit HTML Cards: gambar komponen langsung tampil otomatis; ubah useLocalImages = true di script jika sudah menaruh foto di folder img/) -->
         <div id="productGrid" class="product-list grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="1" data-category="Mikrokontroler" data-sku="MCU-ESP32-V1" data-price="68000" data-stock="42" data-spec="240MHz • 30 Pin • Micro-USB" data-visual="esp32">
-                <div onclick="openProductDetail(1)" class="relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center">
-                    <img class="foto produk w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="img/esp32.jpg" alt="ESP32 DevKit V1 WiFi + Bluetooth" loading="lazy" data-fallback-step="0" onerror="handleImageFallback(this, 1)" />
-                    <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">MCU-ESP32-V1</span>
+            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="1" data-category="Mikrokontroler" data-sku="MCU-ESP32-V1" data-price="68000" data-stock="42" data-spec="240MHz • 30 Pin • Micro-USB" data-visual="esp32" data-img="img/esp32.jpg">
+                <div onclick="openProductDetail(1)" class="product-media relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center p-4">
+                    <!-- Gambar komponen ESP32 langsung tampil otomatis (path foto lokal: img/esp32.jpg) -->
+                    <span class="product-sku-badge absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">MCU-ESP32-V1</span>
                 </div>
                 <div class="product-info p-5 flex-1 flex flex-col justify-between space-y-4">
                     <div>
@@ -417,10 +409,10 @@
                 </div>
             </article>
 
-            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="2" data-category="Mikrokontroler" data-sku="MCU-UNO-R3" data-price="115000" data-stock="25" data-spec="16MHz • 14 Digital I/O • 5V Logic" data-visual="arduino">
-                <div onclick="openProductDetail(2)" class="relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center">
-                    <img class="foto produk w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="img/arduino-uno.jpg" alt="Arduino Uno R3 ATmega328P DIP" loading="lazy" data-fallback-step="0" onerror="handleImageFallback(this, 2)" />
-                    <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">MCU-UNO-R3</span>
+            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="2" data-category="Mikrokontroler" data-sku="MCU-UNO-R3" data-price="115000" data-stock="25" data-spec="16MHz • 14 Digital I/O • 5V Logic" data-visual="arduino" data-img="img/arduino-uno.jpg">
+                <div onclick="openProductDetail(2)" class="product-media relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center p-4">
+                    <!-- Gambar komponen Arduino Uno R3 langsung tampil otomatis (path foto lokal: img/arduino-uno.jpg) -->
+                    <span class="product-sku-badge absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">MCU-UNO-R3</span>
                 </div>
                 <div class="product-info p-5 flex-1 flex flex-col justify-between space-y-4">
                     <div>
@@ -445,10 +437,10 @@
                 </div>
             </article>
 
-            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="3" data-category="Komponen Pasif" data-sku="IC-MCP602-DIP8" data-price="14500" data-stock="120" data-spec="2.7V - 6.0V • 2.8MHz • DIP-8" data-visual="ic">
-                <div onclick="openProductDetail(3)" class="relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center">
-                    <img class="foto produk w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="img/mcp602.jpg" alt="IC Op-Amp MCP602-I/P Dual DIP-8" loading="lazy" data-fallback-step="0" onerror="handleImageFallback(this, 3)" />
-                    <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">IC-MCP602-DIP8</span>
+            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="3" data-category="Komponen Pasif" data-sku="IC-MCP602-DIP8" data-price="14500" data-stock="120" data-spec="2.7V - 6.0V • 2.8MHz • DIP-8" data-visual="ic" data-img="img/mcp602.jpg">
+                <div onclick="openProductDetail(3)" class="product-media relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center p-4">
+                    <!-- Gambar komponen IC MCP602 langsung tampil otomatis (path foto lokal: img/mcp602.jpg) -->
+                    <span class="product-sku-badge absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">IC-MCP602-DIP8</span>
                 </div>
                 <div class="product-info p-5 flex-1 flex flex-col justify-between space-y-4">
                     <div>
@@ -473,10 +465,10 @@
                 </div>
             </article>
 
-            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="4" data-category="Sensor & Modul" data-sku="SNS-HCSR04-PRO" data-price="22000" data-stock="64" data-spec="2cm - 450cm • Akurasi 2mm • 5V" data-visual="ultrasonic">
-                <div onclick="openProductDetail(4)" class="relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center">
-                    <img class="foto produk w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="img/hc-sr04.jpg" alt="Sensor Jarak Ultrasonik HC-SR04" loading="lazy" data-fallback-step="0" onerror="handleImageFallback(this, 4)" />
-                    <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">SNS-HCSR04-PRO</span>
+            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="4" data-category="Sensor & Modul" data-sku="SNS-HCSR04-PRO" data-price="22000" data-stock="64" data-spec="2cm - 450cm • Akurasi 2mm • 5V" data-visual="ultrasonic" data-img="img/hc-sr04.jpg">
+                <div onclick="openProductDetail(4)" class="product-media relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center p-4">
+                    <!-- Gambar komponen Sensor HC-SR04 langsung tampil otomatis (path foto lokal: img/hc-sr04.jpg) -->
+                    <span class="product-sku-badge absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">SNS-HCSR04-PRO</span>
                 </div>
                 <div class="product-info p-5 flex-1 flex flex-col justify-between space-y-4">
                     <div>
@@ -501,10 +493,10 @@
                 </div>
             </article>
 
-            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="5" data-category="Alat & Prototyping" data-sku="TLS-DMM-830L" data-price="145000" data-stock="14" data-spec="AC/DC Volt • Ohm • Continuity • NCV" data-visual="multimeter">
-                <div onclick="openProductDetail(5)" class="relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center">
-                    <img class="foto produk w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="img/multimeter.jpg" alt="Multimeter Digital Backlight LCD" loading="lazy" data-fallback-step="0" onerror="handleImageFallback(this, 5)" />
-                    <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">TLS-DMM-830L</span>
+            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="5" data-category="Alat & Prototyping" data-sku="TLS-DMM-830L" data-price="145000" data-stock="14" data-spec="AC/DC Volt • Ohm • Continuity • NCV" data-visual="multimeter" data-img="img/multimeter.jpg">
+                <div onclick="openProductDetail(5)" class="product-media relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center p-4">
+                    <!-- Gambar komponen Multimeter Digital langsung tampil otomatis (path foto lokal: img/multimeter.jpg) -->
+                    <span class="product-sku-badge absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">TLS-DMM-830L</span>
                 </div>
                 <div class="product-info p-5 flex-1 flex flex-col justify-between space-y-4">
                     <div>
@@ -529,10 +521,10 @@
                 </div>
             </article>
 
-            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="6" data-category="Alat & Prototyping" data-sku="PRT-BB830-JMP" data-price="38000" data-stock="50" data-spec="MB-102 • Male-to-Male • Tanpa Solder" data-visual="breadboard">
-                <div onclick="openProductDetail(6)" class="relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center">
-                    <img class="foto produk w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="img/breadboard.jpg" alt="Paket Breadboard 830 Titik dan Kabel Jumper" loading="lazy" data-fallback-step="0" onerror="handleImageFallback(this, 6)" />
-                    <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">PRT-BB830-JMP</span>
+            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="6" data-category="Alat & Prototyping" data-sku="PRT-BB830-JMP" data-price="38000" data-stock="50" data-spec="MB-102 • Male-to-Male • Tanpa Solder" data-visual="breadboard" data-img="img/breadboard.jpg">
+                <div onclick="openProductDetail(6)" class="product-media relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center p-4">
+                    <!-- Gambar komponen Breadboard & Jumper langsung tampil otomatis (path foto lokal: img/breadboard.jpg) -->
+                    <span class="product-sku-badge absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">PRT-BB830-JMP</span>
                 </div>
                 <div class="product-info p-5 flex-1 flex flex-col justify-between space-y-4">
                     <div>
@@ -557,10 +549,10 @@
                 </div>
             </article>
 
-            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="7" data-category="Alat & Prototyping" data-sku="SLD-STN-60W" data-price="235000" data-stock="8" data-spec="200°C - 450°C • Ceramic Heater • ESD" data-visual="solder">
-                <div onclick="openProductDetail(7)" class="relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center">
-                    <img class="foto produk w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="img/solder-station.jpg" alt="Solder Station Adjustable 60W" loading="lazy" data-fallback-step="0" onerror="handleImageFallback(this, 7)" />
-                    <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">SLD-STN-60W</span>
+            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="7" data-category="Alat & Prototyping" data-sku="SLD-STN-60W" data-price="235000" data-stock="8" data-spec="200°C - 450°C • Ceramic Heater • ESD" data-visual="solder" data-img="img/solder-station.jpg">
+                <div onclick="openProductDetail(7)" class="product-media relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center p-4">
+                    <!-- Gambar komponen Solder Station langsung tampil otomatis (path foto lokal: img/solder-station.jpg) -->
+                    <span class="product-sku-badge absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">SLD-STN-60W</span>
                 </div>
                 <div class="product-info p-5 flex-1 flex flex-col justify-between space-y-4">
                     <div>
@@ -585,10 +577,10 @@
                 </div>
             </article>
 
-            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="8" data-category="Komponen Pasif" data-sku="PAS-KIT-RESCAP" data-price="55000" data-stock="33" data-spec="600 pcs Resistor + 120 pcs Kapasitor" data-visual="passive">
-                <div onclick="openProductDetail(8)" class="relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center">
-                    <img class="foto produk w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="img/resistor-kapasitor.jpg" alt="Kit Resistor Metal Film 1% dan Kapasitor" loading="lazy" data-fallback-step="0" onerror="handleImageFallback(this, 8)" />
-                    <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">PAS-KIT-RESCAP</span>
+            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="8" data-category="Komponen Pasif" data-sku="PAS-KIT-RESCAP" data-price="55000" data-stock="33" data-spec="600 pcs Resistor + 120 pcs Kapasitor" data-visual="passive" data-img="img/resistor-kapasitor.jpg">
+                <div onclick="openProductDetail(8)" class="product-media relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center p-4">
+                    <!-- Gambar komponen Kit Resistor & Kapasitor langsung tampil otomatis (path foto lokal: img/resistor-kapasitor.jpg) -->
+                    <span class="product-sku-badge absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">PAS-KIT-RESCAP</span>
                 </div>
                 <div class="product-info p-5 flex-1 flex flex-col justify-between space-y-4">
                     <div>
@@ -613,10 +605,10 @@
                 </div>
             </article>
 
-            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="9" data-category="Sensor & Modul" data-sku="SNS-BME280-I2C" data-price="49000" data-stock="19" data-spec="I2C / SPI • 3.3V • Barometric Alt." data-visual="bme280">
-                <div onclick="openProductDetail(9)" class="relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center">
-                    <img class="foto produk w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="img/bme280.jpg" alt="Modul Sensor Suhu Kelembaban Tekanan BME280" loading="lazy" data-fallback-step="0" onerror="handleImageFallback(this, 9)" />
-                    <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">SNS-BME280-I2C</span>
+            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="9" data-category="Sensor & Modul" data-sku="SNS-BME280-I2C" data-price="49000" data-stock="19" data-spec="I2C / SPI • 3.3V • Barometric Alt." data-visual="bme280" data-img="img/bme280.jpg">
+                <div onclick="openProductDetail(9)" class="product-media relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center p-4">
+                    <!-- Gambar komponen Sensor BME280 langsung tampil otomatis (path foto lokal: img/bme280.jpg) -->
+                    <span class="product-sku-badge absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">SNS-BME280-I2C</span>
                 </div>
                 <div class="product-info p-5 flex-1 flex flex-col justify-between space-y-4">
                     <div>
@@ -641,10 +633,10 @@
                 </div>
             </article>
 
-            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="10" data-category="Sensor & Modul" data-sku="PWR-LM2596-BUCK" data-price="16000" data-stock="85" data-spec="In 4V-35V • Out 1.25V-30V • Eff 92%" data-visual="buck">
-                <div onclick="openProductDetail(10)" class="relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center">
-                    <img class="foto produk w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="img/lm2596.jpg" alt="Modul Step-Down DC-DC LM2596 3A" loading="lazy" data-fallback-step="0" onerror="handleImageFallback(this, 10)" />
-                    <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">PWR-LM2596-BUCK</span>
+            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="10" data-category="Sensor & Modul" data-sku="PWR-LM2596-BUCK" data-price="16000" data-stock="85" data-spec="In 4V-35V • Out 1.25V-30V • Eff 92%" data-visual="buck" data-img="img/lm2596.jpg">
+                <div onclick="openProductDetail(10)" class="product-media relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center p-4">
+                    <!-- Gambar komponen Step-Down LM2596 langsung tampil otomatis (path foto lokal: img/lm2596.jpg) -->
+                    <span class="product-sku-badge absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">PWR-LM2596-BUCK</span>
                 </div>
                 <div class="product-info p-5 flex-1 flex flex-col justify-between space-y-4">
                     <div>
@@ -669,10 +661,10 @@
                 </div>
             </article>
 
-            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="11" data-category="Sensor & Modul" data-sku="MOD-RLY-2CH5V" data-price="24000" data-stock="46" data-spec="5V Trigger • Beban 10A 250VAC • Isolasi" data-visual="relay">
-                <div onclick="openProductDetail(11)" class="relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center">
-                    <img class="foto produk w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="img/relay-2ch.jpg" alt="Modul Relay 2 Channel 5V Optocoupler" loading="lazy" data-fallback-step="0" onerror="handleImageFallback(this, 11)" />
-                    <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">MOD-RLY-2CH5V</span>
+            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="11" data-category="Sensor & Modul" data-sku="MOD-RLY-2CH5V" data-price="24000" data-stock="46" data-spec="5V Trigger • Beban 10A 250VAC • Isolasi" data-visual="relay" data-img="img/relay-2ch.jpg">
+                <div onclick="openProductDetail(11)" class="product-media relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center p-4">
+                    <!-- Gambar komponen Modul Relay 2 Channel langsung tampil otomatis (path foto lokal: img/relay-2ch.jpg) -->
+                    <span class="product-sku-badge absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">MOD-RLY-2CH5V</span>
                 </div>
                 <div class="product-info p-5 flex-1 flex flex-col justify-between space-y-4">
                     <div>
@@ -697,10 +689,10 @@
                 </div>
             </article>
 
-            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="12" data-category="Mikrokontroler" data-sku="MCU-STM32-F103" data-price="44000" data-stock="9" data-spec="72MHz • 64KB Flash • 20KB SRAM • 3.3V" data-visual="stm32">
-                <div onclick="openProductDetail(12)" class="relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center">
-                    <img class="foto produk w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="img/stm32.jpg" alt="STM32F103C8T6 ARM Cortex-M3 Blue Pill" loading="lazy" data-fallback-step="0" onerror="handleImageFallback(this, 12)" />
-                    <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">MCU-STM32-F103</span>
+            <article class="product-card group bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col justify-between" data-id="12" data-category="Mikrokontroler" data-sku="MCU-STM32-F103" data-price="44000" data-stock="9" data-spec="72MHz • 64KB Flash • 20KB SRAM • 3.3V" data-visual="stm32" data-img="img/stm32.jpg">
+                <div onclick="openProductDetail(12)" class="product-media relative aspect-[4/3] bg-gradient-to-b from-slate-950 to-slate-900 border-b border-slate-800/80 cursor-pointer overflow-hidden flex items-center justify-center p-4">
+                    <!-- Gambar komponen STM32 Blue Pill langsung tampil otomatis (path foto lokal: img/stm32.jpg) -->
+                    <span class="product-sku-badge absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">MCU-STM32-F103</span>
                 </div>
                 <div class="product-info p-5 flex-1 flex flex-col justify-between space-y-4">
                     <div>
@@ -1196,66 +1188,133 @@
                     <ellipse cx="96" cy="108" rx="18" ry="15" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
                     <line x1="90" y1="123" x2="90" y2="142" stroke="#cbd5e1" stroke-width="2.5"/>
                     <line x1="102" y1="123" x2="102" y2="142" stroke="#cbd5e1" stroke-width="2.5"/>
+                </svg>`,
+            bme280: `
+                <svg viewBox="0 0 240 160" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="64" y="24" width="112" height="112" rx="10" fill="#4c1d95" stroke="#a78bfa" stroke-width="1.8"/>
+                    <rect x="96" y="48" width="48" height="48" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+                    <circle cx="130" cy="62" r="3" fill="#0f172a"/>
+                    <text x="120" y="78" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="8" font-weight="bold">BME280</text>
+                    <g fill="#fbbf24" stroke="#78350f" stroke-width="0.8">
+                        <circle cx="80" cy="122" r="4.5"/><circle cx="96" cy="122" r="4.5"/>
+                        <circle cx="112" cy="122" r="4.5"/><circle cx="128" cy="122" r="4.5"/>
+                        <circle cx="144" cy="122" r="4.5"/><circle cx="160" cy="122" r="4.5"/>
+                    </g>
+                    <text x="120" y="109" text-anchor="middle" fill="#ddd6fe" font-family="monospace" font-size="6.5">VIN GND SCL SDA CSB SDO</text>
+                </svg>`,
+            buck: `
+                <svg viewBox="0 0 240 160" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="34" y="34" width="172" height="92" rx="8" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.8"/>
+                    <circle cx="64" cy="66" r="16" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+                    <line x1="56" y1="66" x2="72" y2="66" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <circle cx="176" cy="66" r="16" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+                    <line x1="168" y1="66" x2="184" y2="66" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <rect x="94" y="48" width="44" height="44" rx="6" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+                    <text x="116" y="73" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="9" font-weight="bold">330</text>
+                    <rect x="144" y="92" width="16" height="22" rx="2" fill="#0284c7" stroke="#bae6fd" stroke-width="1"/>
+                    <circle cx="152" cy="98" r="3" fill="#fbbf24"/>
+                    <text x="86" y="114" text-anchor="middle" fill="#93c5fd" font-family="monospace" font-size="8" font-weight="bold">LM2596S DC-DC</text>
+                </svg>`,
+            relay: `
+                <svg viewBox="0 0 240 160" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="36" y="26" width="168" height="108" rx="8" fill="#991b1b" stroke="#f87171" stroke-width="1.8"/>
+                    <rect x="52" y="38" width="58" height="44" rx="4" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.2"/>
+                    <text x="81" y="63" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">SRD-05VDC</text>
+                    <rect x="130" y="38" width="58" height="44" rx="4" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.2"/>
+                    <text x="159" y="63" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">SRD-05VDC</text>
+                    <rect x="54" y="96" width="54" height="22" rx="3" fill="#15803d" stroke="#86efac" stroke-width="1"/>
+                    <rect x="132" y="96" width="54" height="22" rx="3" fill="#15803d" stroke="#86efac" stroke-width="1"/>
+                    <circle cx="120" cy="92" r="3.5" fill="#ef4444"/><circle cx="120" cy="106" r="3.5" fill="#22c55e"/>
+                </svg>`,
+            stm32: `
+                <svg viewBox="0 0 240 160" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="38" width="180" height="84" rx="7" fill="#1d4ed8" stroke="#60a5fa" stroke-width="1.8"/>
+                    <rect x="96" y="58" width="44" height="44" rx="3" fill="#0f172a" stroke="#94a3b8" stroke-width="1.2" transform="rotate(45 118 80)"/>
+                    <text x="118" y="83" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="7" font-weight="bold">STM32F103</text>
+                    <rect x="24" y="66" width="16" height="28" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+                    <rect x="166" y="72" width="14" height="16" rx="2" fill="#f8fafc"/><circle cx="173" cy="80" r="3" fill="#ef4444"/>
+                    <g fill="#fbbf24">
+                        <circle cx="48" cy="44" r="2.3"/><circle cx="58" cy="44" r="2.3"/><circle cx="68" cy="44" r="2.3"/><circle cx="78" cy="44" r="2.3"/>
+                        <circle cx="88" cy="44" r="2.3"/><circle cx="98" cy="44" r="2.3"/><circle cx="108" cy="44" r="2.3"/><circle cx="118" cy="44" r="2.3"/>
+                        <circle cx="128" cy="44" r="2.3"/><circle cx="138" cy="44" r="2.3"/><circle cx="148" cy="44" r="2.3"/><circle cx="158" cy="44" r="2.3"/>
+                        <circle cx="48" cy="116" r="2.3"/><circle cx="58" cy="116" r="2.3"/><circle cx="68" cy="116" r="2.3"/><circle cx="78" cy="116" r="2.3"/>
+                        <circle cx="88" cy="116" r="2.3"/><circle cx="98" cy="116" r="2.3"/><circle cx="108" cy="116" r="2.3"/><circle cx="118" cy="116" r="2.3"/>
+                        <circle cx="128" cy="116" r="2.3"/><circle cx="138" cy="116" r="2.3"/><circle cx="148" cy="116" r="2.3"/><circle cx="158" cy="116" r="2.3"/>
+                    </g>
                 </svg>`
         };
-        componentSVGs.bme280 = componentSVGs.ultrasonic;
-        componentSVGs.buck = componentSVGs.arduino;
-        componentSVGs.relay = componentSVGs.solder;
-        componentSVGs.stm32 = componentSVGs.esp32;
 
-        // Metadata spesifikasi teknis per produk agar modal detail tetap lengkap
+        // PENGATURAN GAMBAR:
+        // false = langsung menampilkan gambar ilustrasi komponen tajam tanpa error link
+        // true  = menggunakan foto lokal dari folder img/ (sesuai atribut data-img="img/..." pada tiap kartu)
+        const useLocalImages = false;
+
+        // Handler fallback global apabila ada tag <img> dengan onerror="handleImageFallback(this, id)"
+        function handleImageFallback(imgEl, productId) {
+            if (!imgEl || !imgEl.parentElement) return;
+            const visualMap = {
+                1: 'esp32', 2: 'arduino', 3: 'ic', 4: 'ultrasonic',
+                5: 'multimeter', 6: 'breadboard', 7: 'solder', 8: 'passive',
+                9: 'bme280', 10: 'buck', 11: 'relay', 12: 'stm32'
+            };
+            const key = visualMap[productId] || 'esp32';
+            const svgMarkup = componentSVGs[key] || componentSVGs.ic;
+            imgEl.outerHTML = `<div class="w-full h-full flex items-center justify-center p-2">${svgMarkup}</div>`;
+        }
+
+        // Data deskripsi & spesifikasi teknis lengkap tiap produk (ID 1 - 12)
         const productSpecsById = {
             1: {
-                description: "Board pengembangan IoT bertenaga tinggi berbasis modul ESP-WROOM-32 dengan konektivitas WiFi 802.11 b/g/n dan Bluetooth BLE 4.2 terintegrasi.",
+                description: "Board mikrokontroler dual-core 32-bit dengan WiFi 802.11 b/g/n dan Bluetooth BLE terintegrasi, ideal untuk proyek IoT, otomasi rumah pintar, dan telemetri nirkabel.",
                 detailedSpecs: [
                     "Prosesor: Xtensa® Dual-Core 32-bit LX6 hingga 240 MHz",
-                    "Memori: 4MB Flash SPI & 520KB SRAM Internal",
-                    "Tegangan Operasi: 3.3V Logic (Input 5V via Micro-USB / VIN)",
-                    "Antarmuka: 30 Pin (ADC, DAC, UART, SPI, I2C, PWM, Touch)"
+                    "Memori: 520 KB SRAM & 4 MB Flash SPI",
+                    "Konektivitas: WiFi 2.4 GHz + Bluetooth v4.2 BR/EDR & BLE",
+                    "Tegangan Operasi: 3.3V Logic (Input 5V via Micro-USB)"
                 ]
             },
             2: {
-                description: "Mikrokontroler standar industri untuk pembelajaran elektronika, otomasi, dan prototyping cepat menggunakan IC ATmega328P tipe soket DIP yang mudah diganti.",
+                description: "Papan pengembangan standar industri berbasis ATmega328P versi DIP yang mudah dilepas-pasang, cocok untuk pembelajaran robotika dan sistem kendali.",
                 detailedSpecs: [
-                    "Mikrokontroler: ATmega328P-PU (16 MHz Crystal Oscillator)",
-                    "Pin I/O: 14 Digital (6 PWM) & 6 Analog Input 10-bit",
-                    "Tegangan Rekomendasi: 7V - 12V DC Barrel Jack / 5V USB",
-                    "Kelengkapan: Sudah termasuk kabel USB Type-B"
+                    "Mikrokontroler: ATmega328P-PU (Kemasan DIP-28)",
+                    "Pin I/O: 14 Digital I/O (6 PWM) & 6 Input Analog",
+                    "Tegangan Kerja: 5V (Rekomendasi Input Vin 7V - 12V)",
+                    "Antarmuka USB: ATmega16U2 / CH340G + Kabel USB Tipe-B"
                 ]
             },
             3: {
-                description: "Penguat operasional (Operational Amplifier) ganda berdaya rendah dengan ayunan keluaran rail-to-rail, sangat ideal untuk pengkondisi sinyal sensor analog.",
+                description: "Penguat operasional ganda (Dual Op-Amp) rail-to-rail berdaya rendah untuk pengkondisian sinyal sensor analog pada sistem 3.3V maupun 5V.",
                 detailedSpecs: [
-                    "Rentang Tegangan Suplai: 2.7V hingga 6.0V Single-Supply",
+                    "Tegangan Supply Tunggal: 2.7V hingga 6.0V",
                     "Gain Bandwidth Product: 2.8 MHz",
-                    "Kemasan: 8-Pin Plastic DIP (Through-Hole Breadboard Friendly)",
-                    "Arus Quiescent Rendah: 230 µA per amplifier"
+                    "Konsumsi Arus Rendah: 230 µA per amplifier",
+                    "Kemasan: DIP-8 Through-Hole (Mudah dipasang di breadboard)"
                 ]
             },
             4: {
-                description: "Modul pengukur jarak non-kontak menggunakan gelombang sonar 40kHz dengan stabilitas tinggi untuk robotika penghindar rintangan dan pengukur level cairan.",
+                description: "Sensor pengukur jarak non-kontak menggunakan gelombang ultrasonik 40 kHz dengan stabilitas tinggi untuk robot penghindar halangan dan pengukur level air.",
                 detailedSpecs: [
-                    "Jarak Deteksi: 2 cm hingga 450 cm (Resolusi 0.2 cm)",
-                    "Tegangan Kerja: 5V DC (Arus Siaga < 2mA)",
-                    "Sudut Pengukuran Efektif: < 15 derajat",
-                    "Pin Antarmuka: VCC, Trig, Echo, GND"
+                    "Jangkauan Deteksi: 2 cm hingga 450 cm",
+                    "Resolusi & Akurasi: Hingga 2 mm (Sudut ukur < 15°)",
+                    "Tegangan Kerja: 5V DC (Arus siaga < 2mA)",
+                    "Antarmuka: 4 Pin (VCC, Trig, Echo, GND)"
                 ]
             },
             5: {
-                description: "Alat ukur multi-fungsi presisi dengan layar LCD berlampu latar dan pelindung karet tahan benturan untuk diagnosa rangkaian PCB dan kelistrikan.",
+                description: "Multimeter digital serbaguna dengan layar LCD backlight terang dan fitur auto-range untuk pengukuran tegangan AC/DC, resistansi, dioda, serta deteksi kabel putus.",
                 detailedSpecs: [
-                    "Pengukuran Tegangan: DC 200mV-600V & AC 200V-600V",
-                    "Pengukuran Arus & Resistansi: hingga 10A DC & 20MΩ",
-                    "Fitur Tambahan: Buzzer Continuity, Uji Dioda, Data Hold",
-                    "Kelengkapan: Sepasang kabel probe merah/hitam & baterai"
+                    "Pengukuran Tegangan: DC 200mV–600V & AC 200V–600V",
+                    "Resistansi & Kontinuitas: 200Ω–20MΩ + Buzzer Continuity",
+                    "Fitur Tambahan: Data Hold, Backlight LCD, NCV Detector",
+                    "Proteksi: Sekering pengaman ganda & sarung karet anti-bentur"
                 ]
             },
             6: {
-                description: "Papan rangkaian percobaan tanpa solder berkualitas tinggi dengan klip kontak fosfor-perunggu tahan lama, lengkap dengan 65 kabel jumper fleksibel.",
+                description: "Paket lengkap prototyping tanpa solder yang terdiri dari breadboard 830 titik koneksi dan 65 kabel jumper male-to-male aneka ukuran dan warna.",
                 detailedSpecs: [
-                    "Jumlah Titik: 830 Tie-Points (630 Terminal + 200 Power Rails)",
-                    "Ukuran Kawat Kompatibel: 20 - 29 AWG",
-                    "Fitur Belakang: Perekat busa dua sisi & klip pengunci modular",
+                    "Jumlah Titik: 830 Tie-Points (630 terminal + 200 power rails)",
+                    "Pitch Lubang: Standar 2.54 mm (0.1 inci) untuk DIP IC & header",
+                    "Material Kontak: Klip pegas fosfor perunggu berlapis nikel",
                     "Bonus: 65 pcs kabel jumper male-to-male aneka panjang"
                 ]
             },
@@ -1300,45 +1359,81 @@
                 detailedSpecs: [
                     "Tegangan Koil: 5V DC (Arus trigger 5mA)",
                     "Kapasitas Kontak: 10A 250V AC / 10A 30V DC (NO & NC)",
-                    "Proteksi: Isolasi Optocoupler & Dioda Freewheeling",
-                    "Mode Trigger: Dapat dipilih High-Level atau Low-Level via jumper"
+                    "Proteksi: Isolasi optocoupler & jumper pilih High/Low Trigger",
+                    "Indikator: LED status daya & LED indikator tiap kanal relay"
                 ]
             },
             12: {
-                description: "Board mikrokontroler 32-bit ARM Cortex-M3 berkecepatan 72MHz dengan periferal lengkap (CAN, USB, dual ADC 12-bit) untuk kendali motor dan DSP.",
+                description: "Board mikrokontroler ARM Cortex-M3 32-bit berkecepatan tinggi 72 MHz untuk pemrosesan sinyal real-time, kontrol motor, dan aplikasi industri.",
                 detailedSpecs: [
-                    "Inti CPU: ARM® 32-bit Cortex®-M3 72 MHz",
-                    "Memori: 64 KB Flash Memory & 20 KB SRAM",
-                    "ADC: 2x 12-bit ADC (10 kanal input analog)",
-                    "Antarmuka Debug: SWD Header & Micro-USB"
+                    "Core: ARM® 32-bit Cortex®-M3 CPU hingga 72 MHz",
+                    "Memori: 64 KB Flash & 20 KB SRAM",
+                    "Periferal: 37 GPIO, 2x ADC 12-bit, 3x USART, 2x SPI, 2x I2C, CAN",
+                    "Tegangan Operasi: 3.3V Logic (Toleran 5V pada sebagian besar pin I/O)"
                 ]
             }
         };
 
-        // Membaca daftar produk langsung dari elemen HTML .product-card agar src="img/..." mudah diedit di HTML
+        // Membaca daftar produk langsung dari elemen HTML .product-card
         function getProductsFromDOM() {
             return Array.from(document.querySelectorAll('#productGrid .product-card')).map((card, idx) => {
                 const id = Number(card.dataset.id || (idx + 1));
-                const imgEl = card.querySelector('img');
                 const titleEl = card.querySelector('.product-title');
                 const descEl = card.querySelector('.product-desc');
                 const extra = productSpecsById[id] || {};
+                const name = (titleEl && titleEl.textContent.trim()) || `Produk #${id}`;
                 return {
                     id,
                     element: card,
                     sku: card.dataset.sku || `SKU-${id}`,
-                    name: (titleEl && titleEl.textContent.trim()) || `Produk #${id}`,
+                    name,
                     category: card.dataset.category || "Mikrokontroler",
                     price: Number(card.dataset.price || 0),
                     stock: Number(card.dataset.stock || 10),
                     spec: card.dataset.spec || "",
                     visualKey: card.dataset.visual || "ic",
-                    imgSrc: (imgEl && imgEl.getAttribute('src')) || `img/produk-${id}.jpg`,
-                    alt: (imgEl && imgEl.getAttribute('alt')) || "Komponen Elektronik",
+                    imgSrc: card.dataset.img || `img/produk-${id}.jpg`,
+                    alt: name,
                     shortDesc: (descEl && descEl.textContent.trim()) || "",
                     description: extra.description || (descEl && descEl.textContent.trim()) || "",
                     detailedSpecs: extra.detailedSpecs || [card.dataset.spec || "Spesifikasi standar"]
                 };
+            });
+        }
+
+        // Merender gambar komponen pada setiap kartu produk (SVG tajam default atau <img> lokal jika useLocalImages = true)
+        function initializeProductMedia() {
+            const allProducts = getProductsFromDOM();
+            allProducts.forEach(product => {
+                const mediaBox = product.element.querySelector('.product-media');
+                if (!mediaBox) return;
+
+                const badgeEl = mediaBox.querySelector('.product-sku-badge');
+                const badgeHTML = badgeEl
+                    ? badgeEl.outerHTML
+                    : `<span class="product-sku-badge absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 backdrop-blur-md text-slate-300 text-[11px] font-mono border border-slate-700/80">${product.sku}</span>`;
+
+                const svgMarkup = componentSVGs[product.visualKey] || componentSVGs.ic;
+
+                if (useLocalImages) {
+                    mediaBox.innerHTML = `
+                        <img
+                            class="foto produk w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            src="${product.imgSrc}"
+                            alt="${product.alt}"
+                            loading="lazy"
+                            onerror="this.parentElement.innerHTML = \`${badgeHTML.replace(/`/g, '\\`')}<div class='w-full h-full flex items-center justify-center group-hover:scale-105 transition-transform duration-500'>${svgMarkup.replace(/`/g, '\\`')}</div>\`"
+                        />
+                        ${badgeHTML}
+                    `;
+                } else {
+                    mediaBox.innerHTML = `
+                        <div class="w-full h-full flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                            ${svgMarkup}
+                        </div>
+                        ${badgeHTML}
+                    `;
+                }
             });
         }
 
@@ -1358,27 +1453,6 @@
                 minimumFractionDigits: 0,
                 maximumFractionDigits: 0
             }).format(number);
-        }
-
-        // Fallback bertingkat jika file img/... belum ada: placeholder lalu ilustrasi SVG teknis
-        function handleImageFallback(imgElement, productId) {
-            const allProducts = getProductsFromDOM();
-            const product = allProducts.find(p => p.id === productId);
-            if (!imgElement || !product) return;
-
-            const step = Number(imgElement.dataset.fallbackStep || "0");
-            if (step === 0) {
-                imgElement.dataset.fallbackStep = "1";
-                const label = encodeURIComponent(product.sku);
-                imgElement.src = `https://placehold.co/600x450/0f172a/fbbf24?text=${label}`;
-                return;
-            }
-
-            const parent = imgElement.parentElement;
-            if (parent) {
-                const svgMarkup = componentSVGs[product.visualKey] || componentSVGs.ic;
-                parent.innerHTML = `<div class="w-full h-full p-4 flex items-center justify-center">${svgMarkup}</div>`;
-            }
         }
 
         // 3. UPDATE ACTIVE CATEGORY PILL STYLES
@@ -1466,15 +1540,19 @@
             document.getElementById('detailModalPrice').textContent = formatRupiah(product.price);
 
             const visualBox = document.getElementById('detailModalVisual');
-            visualBox.innerHTML = `
-                <img
-                    src="${product.imgSrc}"
-                    alt="${product.alt}"
-                    data-fallback-step="0"
-                    onerror="handleImageFallback(this, ${product.id})"
-                    class="w-full h-full object-cover rounded-lg"
-                />
-            `;
+            const svgMarkup = componentSVGs[product.visualKey] || componentSVGs.ic;
+            if (useLocalImages) {
+                visualBox.innerHTML = `
+                    <img
+                        src="${product.imgSrc}"
+                        alt="${product.alt}"
+                        onerror="this.parentElement.innerHTML = \`<div class='w-full h-full p-4 flex items-center justify-center'>${svgMarkup.replace(/`/g, '\\`')}</div>\`"
+                        class="w-full h-full object-cover rounded-lg"
+                    />
+                `;
+            } else {
+                visualBox.innerHTML = `<div class="w-full h-full p-4 flex items-center justify-center">${svgMarkup}</div>`;
+            }
 
             const specsList = document.getElementById('detailModalSpecsList');
             specsList.innerHTML = product.detailedSpecs.map(s => `
@@ -1620,17 +1698,15 @@
                 if (!product) return "";
                 const itemTotal = product.price * cartItem.quantity;
                 subtotal += itemTotal;
+                const thumbSvg = componentSVGs[product.visualKey] || componentSVGs.ic;
+                const thumbMedia = useLocalImages
+                    ? `<img src="${product.imgSrc}" alt="${product.alt}" onerror="this.parentElement.innerHTML = \`<div class='w-full h-full p-1.5 flex items-center justify-center'>${thumbSvg.replace(/`/g, '\\`')}</div>\`" class="w-full h-full object-cover" />`
+                    : `<div class="w-full h-full p-1.5 flex items-center justify-center">${thumbSvg}</div>`;
 
                 return `
                     <div class="flex gap-3.5 p-3.5 rounded-xl bg-slate-950/90 border border-slate-800">
                         <div class="w-16 h-16 rounded-lg bg-slate-900 border border-slate-800 overflow-hidden flex items-center justify-center shrink-0">
-                            <img
-                                src="${product.imgSrc}"
-                                alt="${product.alt}"
-                                data-fallback-step="0"
-                                onerror="handleImageFallback(this, ${product.id})"
-                                class="w-full h-full object-cover"
-                            />
+                            ${thumbMedia}
                         </div>
                         <div class="flex-1 min-w-0">
                             <div class="flex justify-between items-start gap-2">
@@ -1729,7 +1805,12 @@
 
         // INITIALIZE APP
         window.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('heroSvgContainer').innerHTML = componentSVGs.esp32;
+            const heroShowcase = document.getElementById('heroShowcaseContainer');
+            if (heroShowcase) {
+                heroShowcase.innerHTML = useLocalImages
+                    ? `<img src="img/esp32.jpg" alt="ESP32 DevKit V1" onerror="this.parentElement.innerHTML = \`${componentSVGs.esp32.replace(/`/g, '\\`')}\`" class="w-full h-full object-cover rounded-lg" />`
+                    : componentSVGs.esp32;
+            }
 
             const contactForm = document.getElementById('contactForm');
             if (contactForm) {
@@ -1741,6 +1822,7 @@
                 });
             }
 
+            initializeProductMedia();
             renderCategories();
             renderProducts();
             updateCartUI();
